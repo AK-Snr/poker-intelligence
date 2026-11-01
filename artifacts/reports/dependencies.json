@@ -1,0 +1,42 @@
+{
+  "runtime": [
+    {
+      "name": "fastapi",
+      "version": "0.162.0",
+      "license_summary": "MIT",
+      "python_requires": ">=3.10"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "license_summary": "BSD-3-Clause",
+      "python_requires": ">=3.10"
+    },
+    {
+      "name": "pokerkit",
+      "version": "0.7.7",
+      "license_summary": "MIT",
+      "python_requires": ">=3.11"
+    },
+    {
+      "name": "treys",
+      "version": "0.1.8",
+      "license_summary": "MIT",
+      "python_requires": null
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "license_summary": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "python_requires": ">=3.12"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license_summary": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\n All rights reserved.\n\n Redistribution and use in source and binary forms, with or without\n modification, are permit",
+      "python_requires": ">=3.12"
+    }
+  ],
+  "python_lock": "uv.lock",
+  "frontend_lock": "frontend/package-lock.json"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "seed_sequence": "0..29",
+  "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "modes": {
+    "fast": {
+      "samples": 1000,
+      "workloads": 60,
+      "latency_ms": {
+        "p50": 17.455437500757398,
+        "p95": 50.269151801330736,
+        "p99": 50.527396529723774
+      },
+      "max_ms": 50.570958002936095,
+      "target_ms": 1000,
+      "target_met": true
+    },
+    "deep": {
+      "samples": 10000,
+      "workloads": 60,
+      "latency_ms": {
+        "p50": 166.48143750353483,
+        "p95": 541.6484274046524,
+        "p99": 644.7832110280431
+      },
+      "max_ms": 677.7559999973164,
+      "target_ms": 3000,
+      "target_met": true
+    }
+  },
+  "limitations": [
+    "Warm in-process preflop workloads, uniform opponent ranges; excludes UI/network latency.",
+    "Targets are local measurements, not guarantees on other hardware."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "health_status": 200,
+  "ui_status": 200,
+  "analysis_status": 200,
+  "external_play_enabled": false,
+  "model": "holdem-showdown-heuristic-v2",
+  "launch_command": "./scripts/launch.sh",
+  "clean_launch_verified": true
+}

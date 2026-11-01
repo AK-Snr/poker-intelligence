@@ -1,0 +1,209 @@
+{
+  "chance": "all six deals enumerated; no RNG needed for CFR",
+  "deterministic": true,
+  "neural": {
+    "checkpoint_roundtrip": true,
+    "epochs": 800,
+    "exact_classical_evaluator_mse": 0.0,
+    "heldout_mse": 0.006866105537556509,
+    "heldout_rmse": 0.0828619667734028,
+    "heldout_samples": 240,
+    "limitations": "Synthetic heldout profiles from same mixture distribution; no out-of-distribution or policy-strength claim; not Deep CFR/ReBeL.",
+    "maximum_absolute_error": 0.48733443841196966,
+    "per_card_constant_baseline_mse": 0.04595339195339988,
+    "prediction_bias": -0.0002989471569353382,
+    "seed": 17,
+    "status": "experimental",
+    "task": "Kuhn initial private-information-state conditional self-play value",
+    "training_samples": 960
+  },
+  "references": [
+    "https://github.com/google-deepmind/open_spiel/blob/master/open_spiel/python/algorithms/cfr.py",
+    "https://arxiv.org/abs/1809.04040",
+    "https://www.csd.cs.cmu.edu/sites/default/files/phd-thesis/CMU-CS-22-144.pdf"
+  ],
+  "schema_version": 1,
+  "seed": 17,
+  "solvers": [
+    {
+      "exploitability": 0.0001133244578652784,
+      "exploitability_units": "ante chips per hand; NashConv/2",
+      "game": "kuhn",
+      "iterations": 10000,
+      "policy": {
+        "0:": [
+          0.7978099939491845,
+          0.20219000605081555
+        ],
+        "0:b": [
+          0.99995,
+          5.000000000001195e-05
+        ],
+        "0:p": [
+          0.666781332301186,
+          0.33321866769881414
+        ],
+        "0:pb": [
+          0.9999686642180599,
+          3.1335781940069685e-05
+        ],
+        "1:": [
+          0.9992507918599071,
+          0.0007492081400929465
+        ],
+        "1:b": [
+          0.6662920504983832,
+          0.33370794950161686
+        ],
+        "1:p": [
+          0.9996499999999999,
+          0.0003500000000000835
+        ],
+        "1:pb": [
+          0.46414345461315704,
+          0.5358565453868429
+        ],
+        "2:": [
+          0.3930115694617372,
+          0.6069884305382628
+        ],
+        "2:b": [
+          5.000000000001195e-05,
+          0.99995
+        ],
+        "2:p": [
+          0.00010000000000002388,
+          0.9998999999999999
+        ],
+        "2:pb": [
+          6.36113589079316e-05,
+          0.9999363886410921
+        ]
+      },
+      "reference_value": -0.05555555555555555,
+      "scope": "exact Kuhn only; no Hold'em GTO claim",
+      "value_player_zero": -0.055563518262057576,
+      "variant": "cfr"
+    },
+    {
+      "exploitability": 9.632756981764468e-06,
+      "exploitability_units": "ante chips per hand; NashConv/2",
+      "game": "kuhn",
+      "iterations": 10000,
+      "policy": {
+        "0:": [
+          0.7774073501798628,
+          0.22259264982013713
+        ],
+        "0:b": [
+          0.9999999900009999,
+          9.999000099990002e-09
+        ],
+        "0:p": [
+          0.6666714508614778,
+          0.3333285491385223
+        ],
+        "0:pb": [
+          0.9999999935690085,
+          6.43099148578706e-09
+        ],
+        "1:": [
+          0.999999775150641,
+          2.2484935904817458e-07
+        ],
+        "1:b": [
+          0.6666134296563863,
+          0.33338657034361363
+        ],
+        "1:p": [
+          0.999999900009999,
+          9.999000099990001e-08
+        ],
+        "1:pb": [
+          0.4440213439990656,
+          0.5559786560009344
+        ],
+        "2:": [
+          0.3322027073458065,
+          0.6677972926541935
+        ],
+        "2:b": [
+          9.999000099990002e-09,
+          0.9999999900009999
+        ],
+        "2:p": [
+          2.999700029997e-08,
+          0.9999999700029997
+        ],
+        "2:pb": [
+          1.5049546374680107e-08,
+          0.9999999849504537
+        ]
+      },
+      "reference_value": -0.05555555555555555,
+      "scope": "exact Kuhn only; no Hold'em GTO claim",
+      "value_player_zero": -0.05555555911116997,
+      "variant": "cfr+"
+    },
+    {
+      "exploitability": 2.387232533282435e-05,
+      "exploitability_units": "ante chips per hand; NashConv/2",
+      "game": "kuhn",
+      "iterations": 10000,
+      "policy": {
+        "0:": [
+          0.8109548811794177,
+          0.18904511882058228
+        ],
+        "0:b": [
+          0.9999999999985002,
+          1.499775026247236e-12
+        ],
+        "0:p": [
+          0.6667357198783707,
+          0.33326428012162945
+        ],
+        "0:pb": [
+          0.9999999999990753,
+          9.246969597531504e-13
+        ],
+        "1:": [
+          0.9999999998691038,
+          1.3089616715158346e-10
+        ],
+        "1:b": [
+          0.6666559206183607,
+          0.33334407938163935
+        ],
+        "1:p": [
+          0.9999999999550068,
+          4.4993250787416974e-11
+        ],
+        "1:pb": [
+          0.47748393247855464,
+          0.5225160675214453
+        ],
+        "2:": [
+          0.43282761111581897,
+          0.567172388884181
+        ],
+        "2:b": [
+          1.499775026247236e-12,
+          0.9999999999985002
+        ],
+        "2:p": [
+          7.498875131236242e-12,
+          0.9999999999925012
+        ],
+        "2:pb": [
+          1.7325315988746529e-12,
+          0.9999999999982675
+        ]
+      },
+      "reference_value": -0.05555555555555555,
+      "scope": "exact Kuhn only; no Hold'em GTO claim",
+      "value_player_zero": -0.05555555981776076,
+      "variant": "dcfr"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_files": 57,
+  "source_sha256": "dbac1d393617b2d3a3c4ee063b4a36eb45865e96778548271a9d50466ea9a522",
+  "python_main": "3.14.7",
+  "python_clean_install": "3.12.14",
+  "python_tests_with_open_spiel": 81,
+  "python_default_passed": 80,
+  "python_optional_skipped": 1,
+  "browser_tests_passed": 5,
+  "lint": "pass",
+  "typecheck": "pass",
+  "production_build": "pass",
+  "clean_install_build_launch": "pass",
+  "main_check_command": "PYTHONPATH=<isolated OpenSpiel 2.0.2 target> make check",
+  "browser_command": "make e2e",
+  "scope": "Tested local research baseline; master specification incomplete",
+  "open_spiel_version": "2.0.2",
+  "known_warning": "Starlette test client deprecates its HTTPX transport; runtime unaffected"
+}

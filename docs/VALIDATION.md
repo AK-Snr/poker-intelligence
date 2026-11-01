@@ -1,0 +1,38 @@
+# Validation and reproduction
+
+Checks performed on Apple Silicon macOS with Python 3.14.7 and Node 22.23.1. An independent clean directory installed the frozen environment on Python 3.12.14 and built the frontend from `npm ci`.
+
+## Integrated checks
+- `make check`: Ruff checks/formatting, mypy (41 source modules), TypeScript and production build, and 80 default Python tests passing with one optional OpenSpiel test skipped.
+- `PYTHONPATH=/tmp/probbot-open-spiel-reference make check`: all **81 Python tests pass**, including the independent Leduc oracle.
+- `make e2e`: **5 real browser tests pass** using isolated backend8001/frontend5174. Tests cover create/card selection/analysis/ranges/action recording/replay/fork/export; unknown showdown reveal/full all-in runout/settlement/undo/import/profile recording; mobile/Escape focus; six-seat mobile overflow; advanced ante/rake/stable identities. Browser page-error assertions are enabled.
+- Clean Python 3.12 environment: **80 pass, 1 optional skip**, then successful frontend production build.
+- One upstream Starlette deprecation warning concerns its current HTTPX-based test client. It does not affect runtime or test results; it is not hidden by warning filters.
+
+## Mathematical checks
+`tests/reference/test_cards.py` compares 1,000 seeded random pairs of five-/six-/seven-card hands against both PokerKit and a separate combinatorial reference evaluator. Tests include wheel straights and royal flushes. This is a defined reference sample, not an exhaustive evaluation of every seven-card hand.
+
+`tests/unit/test_equity.py` checks exact river ties/nuts, blockers, card counts, seeded AA-vs-KK equity, multiway ties, impossible joint ranges, invalid states and cache isolation. Weighted Monte Carlo rejects whole conflicting joint assignments, avoiding biased sequential renormalisation. Bounded-share Hoeffding intervals avoid a zero-width certainty claim when an empirical sample variance is zero. Deadline-truncated results use a time-uniform bound and disclose non-convergence.
+
+`tests/property/test_accounting.py` generates 60 seeded-structure Hypothesis examples across two to six players and raked/unraked unequal-stack all-ins. A separate pot-tier allocator and independent hand ranks check payouts, odd chips and conservation. Rules tests additionally cover heads-up button rotation, short raises/reopening, invalid order, unknown showdown pause, and uncalled returns. This is not exhaustive coverage of all table-management rules.
+
+Kuhn value tests compare the known first-player equilibrium value −1/18 and exact information-set-consistent best responses. Checkpoint resumption is reproducible. Leduc is independently compared with OpenSpiel 2.0.2 over all 120 ordered physical deals, 4,320 decision states and 5,880 terminal states. Its actions, actors, chance probabilities and terminal utilities match. Exact strategy exploitability is obtained through OpenSpiel, not inferred from winnings.
+
+## Optional independent Leduc oracle
+
+OpenSpiel is intentionally excluded from normal runtime dependencies. Install the tested version into a separate environment/target compatible with the active Python, then expose that target through `PYTHONPATH`:
+
+```sh
+uv pip install --python .venv/bin/python --target /tmp/poker-open-spiel open_spiel==2.0.2
+PYTHONPATH=/tmp/poker-open-spiel uv run --frozen python -m pytest tests/reference/test_leduc.py -q
+PYTHONPATH=/tmp/poker-open-spiel uv run --frozen python -m scripts.train_leduc --iterations 100000 --open-spiel-reference
+```
+
+An installation target is never an input strategy; only the optional oracle imports it. Production analysis and local simulation do not require it. Without the oracle, the CLI explicitly leaves exact Leduc exploitability unavailable. The committed `artifacts/reports/leduc.json` contains the actual independently validated 100k-iteration run.
+
+## Reliability and security
+Adversarial tests prove observations remain invariant when only an opponent's hidden cards change, duplicate acknowledgements execute once, stale actions fail, concurrent revision writes commit once, and invalid events leave persisted history untouched. Recovery tests reopen SQLite through a new application instance. Profile invalidation commits atomically with hand correction; the single-process API serialises profile projection and hand edits.
+
+Loopback host/origin guards, strict chip/card schemas, a 256 KiB body cap, parameterised SQL, bounded event/range sizes and bounded caches are exercised. Python and frontend dependency scans report no known vulnerabilities for their audited versions. This is a focused local review, not a claim of complete security assurance or public deployment readiness.
+
+See the machine-readable reports, screenshot evidence and documented unsupported scope in `artifacts/reports/` and `docs/LIMITATIONS.md`.

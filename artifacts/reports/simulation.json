@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "model": "holdem-showdown-heuristic-v2",
+  "seed": 20261031,
+  "players": 2,
+  "paired_deals": 150,
+  "hands": 300,
+  "bb_per_100": 859.6666666666666,
+  "ci95_normal_pair_clustered": [
+    538.5428789301288,
+    1180.7904544032044
+  ],
+  "max_drawdown_chips": 167.5,
+  "rake_paid": 0,
+  "legal_action_errors": 0,
+  "integrity_errors": 0,
+  "latency_ms": {
+    "p50": 7.0137710026756395,
+    "p95": 36.5034057998855,
+    "p99": 60.8708897510951
+  },
+  "elapsed_seconds": 19.54858520799462,
+  "python": "3.14.7",
+  "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "per_opponent_mean_chips": {
+    "random": 28.941176470588236,
+    "passive": 13.676470588235293,
+    "tight-aggressive": 8.382352941176471,
+    "loose-aggressive": 27.441176470588236,
+    "bluff-heavy": 25.529411764705884,
+    "overfolding": 2.7058823529411766,
+    "calling-station": 22.3125,
+    "three-bettor": 12.09375,
+    "adaptive": 13.4375
+  },
+  "limitations": [
+    "Small mixed-opponent smoke benchmark; not evidence of profitability or robustness.",
+    "Policies are intentionally simple heuristics. Opponent strength is not independently calibrated.",
+    "Seat swaps share deals; confidence interval clusters by pair and uses a normal approximation.",
+    "Fresh 100bb stacks each hand; not a bankroll or elimination simulation."
+  ]
+}

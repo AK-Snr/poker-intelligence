@@ -1,0 +1,32 @@
+{
+  "algorithm": "chance-sampled vanilla CFR; simultaneous updates",
+  "exploitability": 0.026434233286676705,
+  "game": "leduc",
+  "independent_solver_validation": true,
+  "information_sets_visited": 288,
+  "iterations": 100000,
+  "limitations": "Experimental chance-sampled training; exact exploitability measured using optional OpenSpiel native best response. No Hold'em strategy claim.",
+  "open_spiel_reference": {
+    "decision_states_checked": 4320,
+    "engine": "OpenSpiel",
+    "exploitability": 0.026434233286676705,
+    "exploitability_units": "ante chips per hand; NashConv/2",
+    "ordered_deals_checked": 120,
+    "reference_cfr_exploitability": 0.053838323902807156,
+    "reference_cfr_iterations": 200,
+    "reference_cfr_value_player_zero": -0.09609356047346765,
+    "self_play_value_player_zero": -0.09002502301230605,
+    "terminal_states_checked": 5880,
+    "uniform_policy_exploitability": 2.373611111111111,
+    "version": "2.0.2"
+  },
+  "player_one_value_vs_uniform": 0.8948642304177262,
+  "player_zero_value_vs_uniform": 0.6002297159036755,
+  "references": [
+    "https://poker.cs.ualberta.ca/publications/UAI05.pdf"
+  ],
+  "rules": "JJQQKK; ante1; bet2/4; two bet/raise actions per round; no replacement",
+  "seed": 17,
+  "self_play_value_player_zero": -0.09002502301230605,
+  "status": "experimental"
+}

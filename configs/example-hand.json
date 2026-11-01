@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "config": {
+    "name": "Example: A♠ K♥ on the button",
+    "players": [
+      {
+        "id": "example-hero",
+        "name": "You",
+        "stack": 200
+      },
+      {
+        "id": "example-opponent",
+        "name": "Alex (example)",
+        "stack": 200
+      }
+    ],
+    "button": 0,
+    "hero": 0,
+    "small_blind": 1,
+    "big_blind": 2,
+    "ante": 0,
+    "rake": 0.0,
+    "rake_cap": 10,
+    "hero_cards": [
+      "As",
+      "Kh"
+    ]
+  },
+  "events": []
+}
