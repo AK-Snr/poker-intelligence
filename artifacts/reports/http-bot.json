@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "transport": "local-http-simulator",
+  "seed": 42,
+  "external_play_enabled": false,
+  "session_id": "8dd94978-2a22-4402-a53f-753363c25937",
+  "actions": [
+    {
+      "actor": 3,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 42,
+      "revision": 0,
+      "event": {
+        "type": "action",
+        "action": "fold",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "2b2a5ae7-c9ee-4c84-8ab6-c5d7c1b9a44f",
+        "revision": 1,
+        "acknowledged": true,
+        "signature": {
+          "revision": 0,
+          "actor": 3,
+          "event": {
+            "type": "action",
+            "action": "fold",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 4,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 43,
+      "revision": 1,
+      "event": {
+        "type": "action",
+        "action": "raise",
+        "amount": 7,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "a207b420-d387-4c66-98a8-9d6b6689308f",
+        "revision": 2,
+        "acknowledged": true,
+        "signature": {
+          "revision": 1,
+          "actor": 4,
+          "event": {
+            "type": "action",
+            "action": "raise",
+            "amount": 7,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 5,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 44,
+      "revision": 2,
+      "event": {
+        "type": "action",
+        "action": "raise",
+        "amount": 24,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "b5ecbbac-5a60-48a3-85a9-96ee222bcc51",
+        "revision": 3,
+        "acknowledged": true,
+        "signature": {
+          "revision": 2,
+          "actor": 5,
+          "event": {
+            "type": "action",
+            "action": "raise",
+            "amount": 24,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 0,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 45,
+      "revision": 3,
+      "event": {
+        "type": "action",
+        "action": "raise",
+        "amount": 82,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "4f3c6e1b-0cad-43e9-b13b-2c18b80eaeff",
+        "revision": 4,
+        "acknowledged": true,
+        "signature": {
+          "revision": 3,
+          "actor": 0,
+          "event": {
+            "type": "action",
+            "action": "raise",
+            "amount": 82,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 1,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 46,
+      "revision": 4,
+      "event": {
+        "type": "action",
+        "action": "fold",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "4ef8f2ec-dcf6-418e-a3de-293e0bde8b09",
+        "revision": 5,
+        "acknowledged": true,
+        "signature": {
+          "revision": 4,
+          "actor": 1,
+          "event": {
+            "type": "action",
+            "action": "fold",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 2,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 47,
+      "revision": 5,
+      "event": {
+        "type": "action",
+        "action": "fold",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "2daf953b-2b51-4953-a28f-a9ee75f7ecf3",
+        "revision": 6,
+        "acknowledged": true,
+        "signature": {
+          "revision": 5,
+          "actor": 2,
+          "event": {
+            "type": "action",
+            "action": "fold",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 4,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 48,
+      "revision": 6,
+      "event": {
+        "type": "action",
+        "action": "fold",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "f4066ffb-a25d-4b82-9eae-8292ac4e45fb",
+        "revision": 7,
+        "acknowledged": true,
+        "signature": {
+          "revision": 6,
+          "actor": 4,
+          "event": {
+            "type": "action",
+            "action": "fold",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 5,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 49,
+      "revision": 7,
+      "event": {
+        "type": "action",
+        "action": "check_call",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "3df9188a-9bc7-455d-b44a-d0a6f141e36c",
+        "revision": 8,
+        "acknowledged": true,
+        "signature": {
+          "revision": 7,
+          "actor": 5,
+          "event": {
+            "type": "action",
+            "action": "check_call",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 5,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 50,
+      "revision": 9,
+      "event": {
+        "type": "action",
+        "action": "check_call",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "466bf291-a792-4be4-80b7-2c2c4b40f51d",
+        "revision": 10,
+        "acknowledged": true,
+        "signature": {
+          "revision": 9,
+          "actor": 5,
+          "event": {
+            "type": "action",
+            "action": "check_call",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 0,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 51,
+      "revision": 10,
+      "event": {
+        "type": "action",
+        "action": "check_call",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "97be70bf-858a-459c-84c2-ff3549b3ec1b",
+        "revision": 11,
+        "acknowledged": true,
+        "signature": {
+          "revision": 10,
+          "actor": 0,
+          "event": {
+            "type": "action",
+            "action": "check_call",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 5,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 52,
+      "revision": 12,
+      "event": {
+        "type": "action",
+        "action": "check_call",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "3df6747f-b014-47f4-8de3-f50135eed30a",
+        "revision": 13,
+        "acknowledged": true,
+        "signature": {
+          "revision": 12,
+          "actor": 5,
+          "event": {
+            "type": "action",
+            "action": "check_call",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 0,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 53,
+      "revision": 13,
+      "event": {
+        "type": "action",
+        "action": "raise",
+        "amount": 118,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "8e8d4f9e-cc2b-44b2-8b54-d77b94d83b0d",
+        "revision": 14,
+        "acknowledged": true,
+        "signature": {
+          "revision": 13,
+          "actor": 0,
+          "event": {
+            "type": "action",
+            "action": "raise",
+            "amount": 118,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    },
+    {
+      "actor": 5,
+      "model": "holdem-showdown-heuristic-v2",
+      "seed": 54,
+      "revision": 14,
+      "event": {
+        "type": "action",
+        "action": "check_call",
+        "amount": null,
+        "cards": [],
+        "player": null,
+        "event_id": null
+      },
+      "ack": {
+        "action_id": "bd630ffc-6a1a-4912-80b2-997bb95a7eaf",
+        "revision": 15,
+        "acknowledged": true,
+        "signature": {
+          "revision": 14,
+          "actor": 5,
+          "event": {
+            "type": "action",
+            "action": "check_call",
+            "amount": null,
+            "cards": [],
+            "player": null,
+            "event_id": null
+          }
+        }
+      },
+      "approximate": true
+    }
+  ],
+  "final": {
+    "schema_version": 1,
+    "status": "complete",
+    "actor": null,
+    "revision": 16,
+    "board": [
+      "8s",
+      "2h",
+      "Ad",
+      "Qd",
+      "5d"
+    ],
+    "payouts": [
+      -200,
+      -1,
+      -2,
+      0,
+      -7,
+      210
+    ],
+    "rake_paid": 0,
+    "pot": 0,
+    "players": [
+      {
+        "id": "http-local-0",
+        "name": "Local seat1",
+        "stack": 0
+      },
+      {
+        "id": "http-local-1",
+        "name": "Local seat2",
+        "stack": 199
+      },
+      {
+        "id": "http-local-2",
+        "name": "Local seat3",
+        "stack": 198
+      },
+      {
+        "id": "http-local-3",
+        "name": "Local seat4",
+        "stack": 200
+      },
+      {
+        "id": "http-local-4",
+        "name": "Local seat5",
+        "stack": 193
+      },
+      {
+        "id": "http-local-5",
+        "name": "Local seat6",
+        "stack": 410
+      }
+    ],
+    "session_id": "8dd94978-2a22-4402-a53f-753363c25937",
+    "seed": 42,
+    "transport": "local-http-simulator",
+    "external_play_enabled": false
+  },
+  "complete": true
+}

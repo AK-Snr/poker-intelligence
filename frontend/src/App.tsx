@@ -1,3 +1,5 @@
+import SeatManager from "./SeatManager";
+import ResearchLab from "./ResearchLab";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDownToLine,
@@ -68,6 +70,7 @@ type OpponentStats = {
 };
 type Analysis = {
   model: string;
+  solver?: { iterations: number; exploitability: number };
   action: string;
   amount?: number;
   equity: {
@@ -175,7 +178,11 @@ export default function App() {
     [rangePlayer, setRangePlayer] = useState(1),
     [rangeWeight, setRangeWeight] = useState(100),
     [showRange, setShowRange] = useState(false),
-    [help, setHelp] = useState(false);
+    [help, setHelp] = useState(false),
+    [lab, setLab] = useState(false),
+    [solver, setSolver] = useState("heuristic"),
+    [manageSeats, setManageSeats] = useState(false),
+    [managedSeat, setManagedSeat] = useState<number | undefined>(undefined);
   const [count, setCount] = useState(6),
     [names, setNames] = useState([
       "You",
@@ -335,6 +342,26 @@ export default function App() {
       setShowSetup(false);
     });
   }
+  async function nextHand() {
+    if (!hand) return;
+    await run("Dealing next hand", async () => {
+      const table = await api<{ id: string; revision: number }>(
+        `/hands/${hand.id}/table`,
+        {},
+      );
+      try {
+        receive(
+          await api<Hand>(`/tables/${table.id}/next-hand`, {
+            revision: table.revision,
+          }),
+        );
+      } catch (e) {
+        setManagedSeat(undefined);
+        setManageSeats(true);
+        throw e;
+      }
+    });
+  }
   function openPicker(kind: "hero" | "board" | "dead") {
     setPicked(
       kind === "hero" ? (hand?.hero_cards ?? []) : kind === "dead" ? dead : [],
@@ -455,6 +482,9 @@ export default function App() {
           >
             <CircleHelp size={19} />
           </button>
+          <button className="lab-button" onClick={() => setLab(true)}>
+            Lab
+          </button>
           <div className="mode" aria-label="Workspace mode">
             <button aria-pressed={!advanced} onClick={() => setAdvanced(false)}>
               Quick
@@ -485,6 +515,7 @@ export default function App() {
               saved.map((s) => (
                 <button
                   key={s.id}
+                  data-hand-id={s.id}
                   className={`saved-hand ${hand?.id === s.id ? "selected" : ""}`}
                   onClick={() =>
                     void run("Opening hand", async () =>
@@ -638,12 +669,8 @@ export default function App() {
                     key={p.id}
                     className={`seat seat-${i} players-${hand.players.length} ${i === hand.hero ? "hero-seat" : ""} ${i === hand.actor ? "acting" : ""} ${!p.active ? "folded" : ""}`}
                     onClick={() => {
-                      if (i === hand.hero) {
-                        if (editable) openPicker("hero");
-                      } else {
-                        setRangePlayer(i);
-                        setShowRange(true);
-                      }
+                      setManagedSeat(i);
+                      setManageSeats(true);
                     }}
                     aria-label={`${p.name}, ${p.stack} chips${i === hand.actor ? ", to act" : ""}`}
                   >
@@ -707,6 +734,33 @@ export default function App() {
               )}
             </div>
           </section>
+          {hand && (
+            <div className="table-management">
+              <button
+                disabled={!!busy || replay !== null}
+                onClick={() => {
+                  setManagedSeat(undefined);
+                  setManageSeats(true);
+                }}
+              >
+                Manage seats & players
+              </button>
+              <span>
+                {hand.status === "complete"
+                  ? "Ready for the next hand?"
+                  : "Someone left or a new player joined?"}
+              </span>
+              {hand.status === "complete" && (
+                <button
+                  className="primary"
+                  disabled={!!busy}
+                  onClick={() => void nextHand()}
+                >
+                  Next hand
+                </button>
+              )}
+            </div>
+          )}
           {hand?.needs_showdown && hand.needs_showdown.length > 0 && (
             <section className="showdown-panel">
               <strong>Showdown: reveal the remaining hands</strong>
@@ -1048,6 +1102,29 @@ export default function App() {
           {advanced && (
             <div className="advanced-controls">
               <label className="field">
+                Strategy engine
+                <select
+                  aria-label="Strategy engine"
+                  value={solver}
+                  onChange={(e) => {
+                    setSolver(e.target.value);
+                    setAnalysis(null);
+                  }}
+                >
+                  <option value="heuristic">Showdown EV baseline</option>
+                  <option value="river_cfr">
+                    River CFR+ (heads-up, zero rake)
+                  </option>
+                </select>
+              </label>
+              {solver === "river_cfr" && (
+                <p className="hint">
+                  Public ranges, selected bet sizes, fold/call responses.
+                  Exploitability certifies this river abstraction only. Earlier
+                  streets and re-raised histories are unsupported.
+                </p>
+              )}
+              <label className="field">
                 Simulation samples
                 <select
                   aria-label="Simulation samples"
@@ -1100,11 +1177,14 @@ export default function App() {
               hand &&
               void run("Analyzing", async () => {
                 const ranges = Object.keys(allRanges).length
-                  ? hand.players.map((_, i) =>
-                      Object.keys(allRanges[i] ?? {}).length
-                        ? expandedRange(allRanges[i])
-                        : null,
-                    )
+                  ? hand.players
+                      .map((_, i) => i)
+                      .filter((i) => i !== hand.hero && hand.players[i].active)
+                      .map((i) =>
+                        Object.keys(allRanges[i] ?? {}).length
+                          ? expandedRange(allRanges[i])
+                          : null,
+                      )
                   : undefined;
                 setAnalysis(
                   await api<Analysis>(`/hands/${hand.id}/analyze`, {
@@ -1114,6 +1194,7 @@ export default function App() {
                     dead_cards: dead,
                     ranges,
                     profile,
+                    solver: advanced ? solver : "heuristic",
                   }),
                 );
               })
@@ -1143,10 +1224,21 @@ export default function App() {
                 <span>Estimated equity</span>
                 <strong>{pct(analysis.equity.equity)}</strong>
                 <small>
-                  ± {pct(analysis.equity.confidence_half_width ?? analysis.equity.standard_error * 1.96)} · 95% sampling
-                  interval
+                  ±{" "}
+                  {pct(
+                    analysis.equity.confidence_half_width ??
+                      analysis.equity.standard_error * 1.96,
+                  )}{" "}
+                  · 95% sampling interval
                 </small>
               </div>
+              {analysis.solver && (
+                <p className="hint">
+                  River CFR+ · {analysis.solver.iterations} iterations ·
+                  exploitability {analysis.solver.exploitability.toFixed(4)}{" "}
+                  chips/hand in this abstraction.
+                </p>
+              )}
               <div className="recommendation">
                 <span>Suggested action</span>
                 <strong>
@@ -1623,6 +1715,30 @@ export default function App() {
           </section>
         </div>
       )}
+      {manageSeats && hand && (
+        <SeatManager
+          handId={hand.id}
+          initialPlayerId={
+            managedSeat === undefined
+              ? undefined
+              : hand.players[managedSeat]?.id
+          }
+          onClose={() => setManageSeats(false)}
+          onHand={(h) => {
+            receive(h as Hand);
+            void refresh();
+          }}
+          onCards={() => openPicker("hero")}
+          onRange={(id) => {
+            const i = hand.players.findIndex((p) => p.id === id);
+            if (i >= 0) {
+              setRangePlayer(i);
+              setShowRange(true);
+            }
+          }}
+        />
+      )}
+      {lab && <ResearchLab onClose={() => setLab(false)} />}
       {help && (
         <div className="modal-backdrop">
           <section

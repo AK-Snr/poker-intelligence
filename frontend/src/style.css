@@ -1681,3 +1681,158 @@ summary {
     flex-shrink: 0;
   }
 }
+.modal.lab-modal {
+  width: min(1000px, calc(100vw - 32px));
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.lab-modal > .mode {
+  margin: 18px 0;
+  width: fit-content;
+}
+.lab-setup {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.lab-modal details {
+  padding: 14px 0;
+  border-bottom: 1px solid #34424a;
+}
+.lab-modal summary {
+  cursor: pointer;
+}
+.lab-entrants {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lab-entrants > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 10px;
+}
+.lab-modal input,
+.lab-modal select {
+  min-width: 0;
+  max-width: 100%;
+  background: #243139;
+  color: #eeeae0;
+  padding: 9px;
+  border: 1px solid #43535d;
+  border-radius: 5px;
+}
+.lab-level {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+.lab-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.lab-tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.lab-tables section {
+  padding: 14px;
+  background: #1d292f;
+  border-radius: 8px;
+}
+.lab-tables p {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+.lab-reports p,
+.lab-tournament p {
+  line-height: 1.6;
+}
+.lab-button {
+  padding: 7px 10px;
+}
+@media (max-width: 600px) {
+  .lab-setup {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-setup label:last-child {
+    grid-column: 1 / -1;
+  }
+  .lab-level {
+    gap: 5px;
+  }
+  .lab-modal {
+    padding: 18px;
+  }
+}
+.modal.seats-modal {
+  width: min(940px, calc(100vw - 24px));
+  max-width: 940px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.managed-seats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+.managed-seats > section {
+  background: #1e2b31;
+  border: 1px solid #3b4b54;
+  border-radius: 10px;
+  padding: 16px;
+}
+.managed-seats > section.selected {
+  border-color: #c6ad75;
+}
+.managed-seats h3 {
+  font-size: 15px;
+}
+.managed-seats .seat-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.seat-tools button {
+  font-size: 12px;
+  padding: 7px 9px;
+}
+.managed-seats form {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+.seat-notice {
+  padding: 12px;
+  background: #253a35;
+  color: #d6e3dd;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+.table-management {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.table-management span {
+  color: #acbcc4;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .managed-seats {
+    grid-template-columns: 1fr;
+  }
+}

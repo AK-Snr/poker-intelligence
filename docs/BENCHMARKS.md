@@ -38,4 +38,9 @@ Warm in-process preflop workloads, two and six seats, seeds 0–29 (60 calls/mod
 Both documented measured workload targets passed. Deadline checks are cooperative and do not constitute a hard real-time guarantee. The profiler points to repeated hand evaluation as the main numerical workload; no native component was justified for this baseline. [Performance report](../artifacts/reports/performance.json).
 
 ## Verification and audit
-81 Python tests pass when the independent OpenSpiel oracle is available; default install has 80 pass / one optional skip. Five browser tests pass. A separate clean Python3.12 installation and production frontend build succeeded. Dependency scans report zero known Python/frontend vulnerabilities for audited versions; this is not a guarantee against undisclosed issues. See [validation scope](VALIDATION.md).
+Advanced verification is recorded in VALIDATION.md; the original baseline passed 81 Python tests and five browser tests. A separate clean Python3.12 installation and production frontend build succeeded. Dependency scans report zero known Python/frontend vulnerabilities for audited versions; this is not a guarantee against undisclosed issues. See [validation scope](VALIDATION.md).
+
+## Advanced measured runs
+- River CFR+, 500 iterations, full concrete uniform ranges on the fixed board: exact abstraction exploitability **0.0014469075**, first-player value **−0.24677121**. One-bet river tree, not unrestricted Hold’em. [Report](../artifacts/reports/river.json).
+- Actual Kuhn Deep CFR, 100 iterations / 128 traversals: exact exploitability **0.02457665**, value **−0.05326218**, independently matched by OpenSpiel. Classical CFR+ remains stronger. Public-belief heldout RMSE at depth 0/1/2/3: **0.07525 / 0.03139 / 0.01363 / 0**; OOD **0.48813 / 0.25558 / 0.08801 / 0**. [Report](../artifacts/reports/deep-cfr.json).
+- Complete 12-player tournament, seed42: **24 hands**, **1,200 chips conserved**, **200/200 prize units allocated**. [Checkpoint/report](../artifacts/reports/tournament.json). Separate tests complete a 36-player field.

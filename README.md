@@ -2,9 +2,13 @@
 
 A local poker study desk and simulation laboratory for Apple Silicon. The React Copilot and autonomous **local simulator** share one decision service. It supports observed two- to six-player no-limit Hold’em hands, weighted-range equity, persistent hand histories, replay, variations and descriptive opponent profiles.
 
-**This is a working research baseline, not completion of the entire master specification.** Hold’em recommendations use a disclosed showdown-EV heuristic, not an equilibrium solver. The independently tested Kuhn and Leduc CFR models are separate small-game research models. No external poker platform is connected or enabled.
+The desk now includes continuous table management, multi-table tournaments, river CFR+ and actual Kuhn Deep CFR experiments. Default recommendations remain disclosed heuristics; the river solver’s equilibrium metric applies only to its one-bet river abstraction. Full no-limit equilibrium and full ReBeL are research gaps. External poker-platform play is disabled.
 
 ## Launch
+
+On Apple Silicon macOS 14+, open `build/macos/Poker Intelligence.app` or install from `build/macos/Poker-Intelligence-arm64.dmg`. The standalone bundle includes its runtime. Native data lives in `~/Library/Application Support/Poker Intelligence`. The local build is ad-hoc signed; public distribution requires owner-supplied Developer ID signing and notarisation. Rebuild with `./scripts/build_macos.sh`.
+
+For source development:
 
 Prerequisites: [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Node.js](https://nodejs.org/) 22+. Python 3.12–3.14 is supported; uv manages the Python environment. In this folder:
 
@@ -23,7 +27,11 @@ Open **http://127.0.0.1:8000**. First launch installs locked dependencies and bu
 5. Use the timeline to replay, **Undo** to correct an event, or **Fork** to explore a variation. Card corrections reconstruct the hand through validated replay. Export/import transfers the complete configuration and events. Hands save automatically in SQLite.
 6. At completion, **Record opponent profiles** only when the supplied stable IDs identify the actual players. Profiles show hand-counted Beta posteriors and credible intervals; repeated recording is idempotent. Undoing a recorded hand invalidates its profile observations. Variations/imported copies should not be recorded as new real observations.
 
-Data is stored at `artifacts/poker.db`; set `POKER_DB` before launch to choose another path. With the server stopped, copy the database for a backup, or export individual hands in the app. Do not copy a live SQLite file without its WAL; use SQLite's backup API for live backups.
+Click a seat or **Manage seats & players** to add, replace, remove or sit out a player. Choose **Left now** to fold them on their actual turn, or **Leave after hand** to finish first. Changes preserve existing pots and all-in rights. **Next hand** carries final stacks, rotates the dealer and clears cards. Pick your seat explicitly if the lineup changes.
+
+Open **Lab** for 2–36-player tournaments, saved checkpoints, payout/level controls and bounded neural training with progress/cancellation. In Advanced mode, select river CFR+ for supported heads-up river spots.
+
+Source data is stored at `artifacts/poker.db`; set `POKER_DB` before launch to choose another path. With the server stopped, copy the database for a backup, or export individual hands in the app. Do not copy a live SQLite file without its WAL; use SQLite's backup API for live backups.
 
 ## Development and verification
 
@@ -59,8 +67,10 @@ uv run --frozen python -m scripts.train_leduc --iterations 100000
 uv run --frozen python -m scripts.profile --repetitions 30
 ```
 
-Reports are written to `artifacts/reports/`; checkpoints go to `artifacts/models/`. Kuhn exploitability is computed exactly in-process. Leduc's optional independent oracle uses OpenSpiel; see [validation](docs/VALIDATION.md). Without that oracle, Leduc reports leave exploitability unavailable rather than inventing it. The neural regressor is experimental and is not promoted over the exact classical baseline.
+Reports are written to `artifacts/reports/`; checkpoints go to `artifacts/models/`. Kuhn exploitability is computed exactly in-process. Leduc's optional independent oracle uses OpenSpiel; see [validation](docs/VALIDATION.md). Without that oracle, Leduc reports leave exploitability unavailable rather than inventing it. Deep CFR and public-belief models are experimental and are not promoted over the stronger classical baseline. Advanced commands: `python -m scripts.train_river`, `python -m scripts.train_deep_cfr`, and `python -m scripts.simulate_tournament` (use the project environment; `--help` lists bounded options).
+
+Run an actual local HTTP simulated hand with `uv run --frozen python -m scripts.run_http_bot --players 6` while the app source server is running. The transport validates loopback addresses and preserves action identities across retry/acknowledgement.
 
 To connect another **permitted local environment**, implement the observation/submit/acknowledgement contract in `adapters/simulator/local.py`. Observations contain only the actor’s known cards and public events. Revision and actor checks reject stale actions; repeated action IDs acknowledge the same action once. Real-platform integration remains disabled until explicit permission and a supported interface are established.
 
-See [acceptance status](docs/ACCEPTANCE.md), [measured results](docs/BENCHMARKS.md), [limitations](docs/LIMITATIONS.md), [architecture](docs/ARCHITECTURE.md) and [original specification](docs/SPECIFICATION.md).
+See [mathematics and strategy coverage](docs/MATH_COVERAGE.md), [acceptance status](docs/ACCEPTANCE.md), [measured results](docs/BENCHMARKS.md), [limitations](docs/LIMITATIONS.md), [architecture](docs/ARCHITECTURE.md) and [original specification](docs/SPECIFICATION.md).

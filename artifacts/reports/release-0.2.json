@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "python_tests": 188,
+  "browser_tests": 9,
+  "independent_oracle": "OpenSpiel 2.0.2",
+  "checks": [
+    "Ruff lint/format",
+    "mypy 60 modules",
+    "TypeScript",
+    "production build",
+    "actual socket HTTP recovery tests",
+    "native creation/export/import/quit",
+    "ad-hoc codesign verify",
+    "DMG checksum verify"
+  ],
+  "dependency_known_vulnerabilities": {
+    "python": 0,
+    "frontend": 0
+  },
+  "package": {
+    "architecture": "arm64",
+    "minimum_macos": "14.0",
+    "signing": "ad-hoc",
+    "notarized": false
+  },
+  "scope": "docs/MATH_COVERAGE.md",
+  "sha256": {
+    "pyproject.toml": "02833ad0754f6e5b576122a693f6ed28251a7301a77f2be45e4edb2d4dc24686",
+    "uv.lock": "5fc6caae7fe80d3813a192d9b55bc9f318eb2ba384df0f0e95dd7925e8afd566",
+    "frontend/package-lock.json": "89713c4f145d650c11e3b5510045983356f1572739ca28a5d2f24ff846ab351d",
+    "backend/api/main.py": "691af4ae77acfa18bfe88c2d9b51ba28544b95509074aac601fff57cc7d31020",
+    "build/macos/Poker-Intelligence-arm64.dmg": "ad2acab028181d1a14b86b39a828e3bcf034e34c34c3c18f4c7c66c2733c1d7c"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "checkpoint_roundtrip": true,
+  "classical_baseline": {
+    "exact_opponent_evaluation": {
+      "bet_call": {
+        "player_one_seat_value": 0.11112884344920447,
+        "player_zero_seat_value": 0.11112869534023728,
+        "seat_balanced_value": 0.11112876939472088
+      },
+      "check_call": {
+        "player_one_seat_value": 0.2222238069548257,
+        "player_zero_seat_value": 0.14840154761135213,
+        "seat_balanced_value": 0.18531267728308892
+      },
+      "check_fold": {
+        "player_one_seat_value": 0.22221906608901512,
+        "player_zero_seat_value": 0.14839517482987777,
+        "seat_balanced_value": 0.18530712045944644
+      },
+      "uniform": {
+        "player_one_seat_value": 0.1666751399855624,
+        "player_zero_seat_value": 0.12976193508505746,
+        "seat_balanced_value": 0.14821853753530995
+      }
+    },
+    "exploitability": 9.632756981764468e-06,
+    "exploitability_units": "ante chips per hand; NashConv/2",
+    "game": "kuhn",
+    "iterations": 10000,
+    "policy": {
+      "0:": [
+        0.7774073501798628,
+        0.22259264982013713
+      ],
+      "0:b": [
+        0.9999999900009999,
+        9.999000099990002e-09
+      ],
+      "0:p": [
+        0.6666714508614778,
+        0.3333285491385223
+      ],
+      "0:pb": [
+        0.9999999935690085,
+        6.43099148578706e-09
+      ],
+      "1:": [
+        0.999999775150641,
+        2.2484935904817458e-07
+      ],
+      "1:b": [
+        0.6666134296563863,
+        0.33338657034361363
+      ],
+      "1:p": [
+        0.999999900009999,
+        9.999000099990001e-08
+      ],
+      "1:pb": [
+        0.4440213439990656,
+        0.5559786560009344
+      ],
+      "2:": [
+        0.3322027073458065,
+        0.6677972926541935
+      ],
+      "2:b": [
+        9.999000099990002e-09,
+        0.9999999900009999
+      ],
+      "2:p": [
+        2.999700029997e-08,
+        0.9999999700029997
+      ],
+      "2:pb": [
+        1.5049546374680107e-08,
+        0.9999999849504537
+      ]
+    },
+    "reference_value": -0.05555555555555555,
+    "scope": "exact Kuhn only; no Hold'em GTO claim",
+    "value_player_zero": -0.05555555911116997,
+    "variant": "cfr+"
+  },
+  "convergence": [
+    {
+      "exploitability": 0.03378638388651323,
+      "iterations": 25,
+      "value_player_zero": -0.060144741715874674
+    },
+    {
+      "exploitability": 0.028927765749177152,
+      "iterations": 50,
+      "value_player_zero": -0.05457363641070521
+    },
+    {
+      "exploitability": 0.03303034915452086,
+      "iterations": 75,
+      "value_player_zero": -0.05033122812829233
+    },
+    {
+      "exploitability": 0.02457665067047181,
+      "iterations": 100,
+      "value_player_zero": -0.05326218329227631
+    }
+  ],
+  "deep_cfr": {
+    "advantage_memories": [
+      {
+        "heldout_samples": 3673,
+        "heldout_weighted_mse": 0.382168268169193,
+        "retained": 18366,
+        "seen": 18366,
+        "training_samples": 14693,
+        "training_weighted_mse": 0.42399348797465214
+      },
+      {
+        "heldout_samples": 2560,
+        "heldout_weighted_mse": 0.433093022012225,
+        "retained": 12800,
+        "seen": 12800,
+        "training_samples": 10240,
+        "training_weighted_mse": 0.40801659745766616
+      }
+    ],
+    "algorithm": "Deep CFR with external sampling and linear iteration weighting",
+    "architecture": [
+      7,
+      32,
+      32,
+      2
+    ],
+    "exact_opponent_evaluation": {
+      "bet_call": {
+        "player_one_seat_value": 0.11983238269029389,
+        "player_zero_seat_value": 0.12139296991332167,
+        "seat_balanced_value": 0.12061267630180778
+      },
+      "check_call": {
+        "player_one_seat_value": 0.2444632321555431,
+        "player_zero_seat_value": 0.1931166697101184,
+        "seat_balanced_value": 0.21878995093283077
+      },
+      "check_fold": {
+        "player_one_seat_value": 0.1698772545174386,
+        "player_zero_seat_value": 0.18881661620316834,
+        "seat_balanced_value": 0.17934693536030347
+      },
+      "uniform": {
+        "player_one_seat_value": 0.16350131301339235,
+        "player_zero_seat_value": 0.15510479305824493,
+        "seat_balanced_value": 0.15930305303581865
+      }
+    },
+    "exploitability": 0.02457665067047181,
+    "exploitability_units": "ante chips per hand; NashConv/2",
+    "game": "kuhn",
+    "iterations": 100,
+    "limitations": "Kuhn only; finite sampling and neural error; no Hold'em GTO or full-scale Deep CFR replication claim.",
+    "policy": {
+      "0:": [
+        0.7428093235897592,
+        0.2571906764102409
+      ],
+      "0:b": [
+        0.9890227868393756,
+        0.010977213160624288
+      ],
+      "0:p": [
+        0.758469911927899,
+        0.24153008807210097
+      ],
+      "0:pb": [
+        0.9935074030961903,
+        0.006492596903809624
+      ],
+      "1:": [
+        0.9479315042109768,
+        0.05206849578902327
+      ],
+      "1:b": [
+        0.6125074168966091,
+        0.3874925831033908
+      ],
+      "1:p": [
+        0.9734284125918862,
+        0.026571587408113904
+      ],
+      "1:pb": [
+        0.3897552381321073,
+        0.6102447618678928
+      ],
+      "2:": [
+        0.16345931445940398,
+        0.836540685540596
+      ],
+      "2:b": [
+        0.005672740623961657,
+        0.9943272593760384
+      ],
+      "2:p": [
+        0.025080215461269633,
+        0.9749197845387303
+      ],
+      "2:pb": [
+        0.008863333347980604,
+        0.9911366666520194
+      ]
+    },
+    "reference_value": -0.05555555555555555,
+    "seed": 17,
+    "status": "experimental",
+    "strategy_memory": {
+      "heldout_samples": 4093,
+      "heldout_weighted_mse": 0.05958109126064137,
+      "retained": 20000,
+      "seen": 46120,
+      "training_samples": 15907,
+      "training_weighted_mse": 0.05922349014412241
+    },
+    "traversals_per_player_per_iteration": 128,
+    "validation_split": "every fifth stream entry held out of training; shared infosets, different samples; finite reservoir",
+    "value_player_zero": -0.05326218329227631
+  },
+  "open_spiel_reference": {
+    "engine": "OpenSpiel",
+    "exploitability": 0.024576650670471815,
+    "value_player_zero": -0.05326218329227632,
+    "version": "2.0.2"
+  },
+  "outperforms_classical_in_this_run": false,
+  "policy_promotion": false,
+  "promotion_reason": "Research experiment only; a single training run does not promote a model.",
+  "public_belief_search": {
+    "architecture": [
+      27,
+      48,
+      48,
+      1
+    ],
+    "checkpoint_roundtrip": true,
+    "epochs": 1000,
+    "game": "kuhn",
+    "limitations": "Search evaluates a fixed continuation policy; no equilibrium re-solving, safe exploitation, counterfactual value vector network or full ReBeL implementation. Synthetic Kuhn beliefs only.",
+    "metrics": {
+      "heldout": {
+        "constant_training_mean_rmse": 0.717476308944041,
+        "depth_0_maximum_absolute_error": 0.4221944909003169,
+        "depth_0_rmse": 0.07525021393608682,
+        "depth_1_maximum_absolute_error": 0.24109114465908255,
+        "depth_1_rmse": 0.03138883899979191,
+        "depth_2_maximum_absolute_error": 0.20112550356112158,
+        "depth_2_rmse": 0.013632297016592595,
+        "depth_3_maximum_absolute_error": 0.0,
+        "depth_3_rmse": 0.0,
+        "exact_enumeration_rmse": 0.0,
+        "samples": 500
+      },
+      "shifted_sharp_policy": {
+        "constant_training_mean_rmse": 1.2004688316871808,
+        "depth_0_maximum_absolute_error": 1.7380658365246382,
+        "depth_0_rmse": 0.4881333268499693,
+        "depth_1_maximum_absolute_error": 1.542055414780377,
+        "depth_1_rmse": 0.2555771183073022,
+        "depth_2_maximum_absolute_error": 0.766700713262888,
+        "depth_2_rmse": 0.08800652684668163,
+        "depth_3_maximum_absolute_error": 0.0,
+        "depth_3_rmse": 0.0,
+        "exact_enumeration_rmse": 0.0,
+        "samples": 500
+      },
+      "training": {
+        "constant_training_mean_rmse": 0.7212062393921445,
+        "depth_0_maximum_absolute_error": 0.2867816915511585,
+        "depth_0_rmse": 0.056350681403488104,
+        "depth_1_maximum_absolute_error": 0.1400065986095104,
+        "depth_1_rmse": 0.024669180311075112,
+        "depth_2_maximum_absolute_error": 0.09848384351864337,
+        "depth_2_rmse": 0.009451304633366724,
+        "depth_3_maximum_absolute_error": 0.0,
+        "depth_3_rmse": 0.0,
+        "exact_enumeration_rmse": 0.0,
+        "samples": 2000
+      }
+    },
+    "policy_promotion": false,
+    "reference": "https://arxiv.org/abs/2007.13544",
+    "scope": "public-belief continuation-policy evaluation with neural leaf expectimax; ReBeL-inspired component, not full ReBeL",
+    "seed": 17,
+    "split": "whole continuation profiles and priors held out using separate seeds; all four histories stay within their profile split",
+    "status": "experimental",
+    "training_profiles": 500,
+    "zero_sum": "player-one value is exactly negative player-zero value"
+  },
+  "reference": "https://proceedings.mlr.press/v97/brown19b.html",
+  "schema_version": 1
+}

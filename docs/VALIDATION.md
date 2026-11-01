@@ -3,9 +3,9 @@
 Checks performed on Apple Silicon macOS with Python 3.14.7 and Node 22.23.1. An independent clean directory installed the frozen environment on Python 3.12.14 and built the frontend from `npm ci`.
 
 ## Integrated checks
-- `make check`: Ruff checks/formatting, mypy (41 source modules), TypeScript and production build, and 80 default Python tests passing with one optional OpenSpiel test skipped.
-- `PYTHONPATH=/tmp/probbot-open-spiel-reference make check`: all **81 Python tests pass**, including the independent Leduc oracle.
-- `make e2e`: **5 real browser tests pass** using isolated backend8001/frontend5174. Tests cover create/card selection/analysis/ranges/action recording/replay/fork/export; unknown showdown reveal/full all-in runout/settlement/undo/import/profile recording; mobile/Escape focus; six-seat mobile overflow; advanced ante/rake/stable identities. Browser page-error assertions are enabled.
+- `make check`: Ruff checks/formatting, mypy (60 source modules), TypeScript and production build, and the Python tests.
+- `PYTHONPATH=/tmp/probbot-open-spiel-reference make check`: all **188 Python tests pass**, including the independent Leduc and Deep CFR oracles.
+- `make e2e`: **9 real browser tests pass** using isolated backend8001/frontend5174. Tests cover create/card selection/analysis/ranges/action recording/replay/fork/export; unknown showdown reveal/full all-in runout/settlement/undo/import/profile recording; mobile/Escape focus; six-seat mobile overflow; advanced ante/rake/stable identities. Browser page-error assertions are enabled. Advanced flows additionally cover leaving now, adding a player/next-hand stack carry, real tournament completion/export and actual neural job completion.
 - Clean Python 3.12 environment: **80 pass, 1 optional skip**, then successful frontend production build.
 - One upstream Starlette deprecation warning concerns its current HTTPX-based test client. It does not affect runtime or test results; it is not hidden by warning filters.
 
@@ -36,3 +36,12 @@ Adversarial tests prove observations remain invariant when only an opponent's hi
 Loopback host/origin guards, strict chip/card schemas, a 256 KiB body cap, parameterised SQL, bounded event/range sizes and bounded caches are exercised. Python and frontend dependency scans report no known vulnerabilities for their audited versions. This is a focused local review, not a claim of complete security assurance or public deployment readiness.
 
 See the machine-readable reports, screenshot evidence and documented unsupported scope in `artifacts/reports/` and `docs/LIMITATIONS.md`.
+
+## Advanced checks
+River tests compare exact best responses against a separate normal-form linear-programming oracle, cover illegal/dead card combinations, conditional decision probabilities and deterministic resumed checkpoints. Deep CFR tests independently compare policy values and exploitability with OpenSpiel; weighted reservoirs and exact resumed training are tested. Public-belief tests cover held-out and out-of-distribution prediction and exact depth termination.
+
+Tournament tests check completion, 36 entrants, table balancing, levels/antes, odd/tied prizes, chip conservation, malformed checkpoints and restart recovery. Cash-table tests cover queued replacements/returns, preserved all-in eligibility, concurrent next-hand requests, atomic rollback, physical seats and explicit hero requirements.
+
+The standalone build includes a frozen Python engine, static interface and research reports. Swift compilation, ad-hoc signature verification and frozen loopback smoke tests are performed on Apple Silicon. Public signing/notarisation remains blocked on owner credentials; no signed distribution claim is made.
+
+The HTTP transport adds 19 actual-socket checks: dropped acknowledgements, exact retry identity, stale/conflicting revisions, hidden-card invariance, readonly recovery, terminal privacy, bounded capacity and redirect/external-host refusal. The packaged engine completed a real six-seat HTTP hand in 13 actions. Native creation/export/import and child shutdown were verified through the actual app. DMG checksum and ad-hoc signature verification passed.

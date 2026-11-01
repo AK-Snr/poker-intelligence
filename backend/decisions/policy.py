@@ -12,6 +12,11 @@ MODEL = "holdem-showdown-heuristic-v2"
 
 
 def decide(view: dict, request: AnalysisRequest) -> dict:
+    if request.solver == "river_cfr":
+        from backend.decisions.river import river_decision
+
+        base = decide(view, request.model_copy(update={"solver": "heuristic"}))
+        return river_decision(view, request, base)
     started = perf_counter()
     if request.revision != view["revision"]:
         raise ValueError("Analysis revision is stale")

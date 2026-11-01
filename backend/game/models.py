@@ -91,6 +91,13 @@ class HandExport(Model):
 
 
 class AnalysisRequest(Model):
+    solver: Literal["heuristic", "river_cfr"] = "heuristic"
+    hero_range: dict[str, float] | None = None
+    solver_iterations: int = Field(default=1000, ge=1, le=100000)
+    solver_budget_ms: int = Field(default=3000, ge=10, le=120000)
+    bet_fractions: list[Annotated[float, Field(gt=0, le=3)]] = Field(
+        default_factory=lambda: [0.5, 1.0], min_length=1, max_length=5
+    )
     revision: Annotated[StrictInt, Field(ge=0)]
     seed: int = Field(default=42, ge=0, le=2**32 - 1)
     samples: int = Field(default=1000, ge=100, le=10000)
