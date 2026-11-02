@@ -1,0 +1,105 @@
+{
+  "aborted_traversals": 0,
+  "abstraction": {
+    "bet_fractions": [
+      0.5,
+      1.0
+    ],
+    "big_blind": 2,
+    "button": 0,
+    "cards": "rank_texture",
+    "include_all_in": true,
+    "max_infosets": 25000,
+    "nodes_per_traversal": 2000,
+    "raises_per_street": 2,
+    "small_blind": 1,
+    "stack": 12
+  },
+  "averaged_information_sets": 1722,
+  "chance": "fresh 52-card private holdings + runouts sampled without replacement; no fixed deal corpus",
+  "checkpoint_roundtrip": true,
+  "completed_traversals": 200,
+  "evaluation": {
+    "opponents": {
+      "aggressive": {
+        "approximate_95_percent_interval": [
+          -2.2420690233132268,
+          -0.07043097668677345
+        ],
+        "decisions": 165,
+        "mean_chips": -1.15625,
+        "sampled_deals": 64,
+        "seat_interpretation": "mean hero result across both physical seats on paired deals",
+        "standard_error": 0.553989297608789,
+        "unseen_decision_fraction": 0.6303030303030303
+      },
+      "check_call": {
+        "approximate_95_percent_interval": [
+          -0.45078377081706833,
+          0.6070337708170683
+        ],
+        "decisions": 297,
+        "mean_chips": 0.078125,
+        "sampled_deals": 64,
+        "seat_interpretation": "mean hero result across both physical seats on paired deals",
+        "standard_error": 0.26985141368217774,
+        "unseen_decision_fraction": 0.8047138047138047
+      },
+      "self": {
+        "approximate_95_percent_interval": [
+          -1.892734647129503,
+          1.892734647129503
+        ],
+        "decisions": 199,
+        "mean_chips": 0.0,
+        "sampled_deals": 64,
+        "seat_interpretation": "player zero value",
+        "standard_error": 0.9656809424130117,
+        "unseen_decision_fraction": 0.6984924623115578
+      },
+      "uniform": {
+        "approximate_95_percent_interval": [
+          -1.1276449251023748,
+          1.2995199251023748
+        ],
+        "decisions": 187,
+        "mean_chips": 0.0859375,
+        "sampled_deals": 64,
+        "seat_interpretation": "mean hero result across both physical seats on paired deals",
+        "standard_error": 0.6191747066848851,
+        "unseen_decision_fraction": 0.7058823529411765
+      }
+    },
+    "seed": 1000017,
+    "uncertainty": "Normal approximate intervals over independently sampled deal groups; both-seat outcomes paired within each deal, not evidence of profitability."
+  },
+  "exploitability": null,
+  "full_game_gto": false,
+  "game": "heads-up no-limit Hold'em",
+  "information_sets": 2693,
+  "iterations": 100,
+  "limitations": [
+    "Short-stack heads-up only; finite bet fractions, per-street raise cap and approximate card buckets.",
+    "Sparse training; unseen information sets return explicit uniform fallback. No solved-game or global Hold'em GTO claim.",
+    "No exact best-response certificate; matchup samples do not establish profitability.",
+    "Budget-aborted traversals discard all staged learning updates; budget-dependent sampling may bias learning if aborts occur."
+  ],
+  "model": "experimental-all-street-hu-holdem-external-sampling-cfr-v1",
+  "nodes_visited": 5011,
+  "policy_promotion": false,
+  "reference": "https://proceedings.neurips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html",
+  "runtime": {
+    "evaluation_seconds": 0.6082521659991471,
+    "total_seconds": 2.3785857499970007,
+    "training_seconds": 1.7404984579989105
+  },
+  "schema_version": 1,
+  "seed": 17,
+  "status": "experimental",
+  "street_visits": {
+    "flop": 914,
+    "preflop": 1058,
+    "river": 391,
+    "turn": 623
+  }
+}

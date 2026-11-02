@@ -37,3 +37,6 @@ Reproduction commands and precise verification scope: VALIDATION.md. Numerical e
 - Standalone Apple Silicon app/DMG: frozen runtime, native menus, startup/retry, import/export panels and local data folder. Developer ID/notarisation require owner credentials.
 
 Unrestricted Hold’em solving, full ReBeL, calibrated adaptive strength and public distribution signing are not claimed complete.
+
+## Strategy expansion0.3
+Added genuine sampled all-street short-stack heads-up CFR and strict compatible checkpoint lookup; opportunity-counted extended opponent statistics; exact declared-likelihood joint Bayesian filtering; public range/nut and draw diagnostics; explicit future-payoff sensitivity; recursive Kuhn private-value learning/strategy search; exact constrained adaptive response and separate holdouts. **Unrestricted Hold’em GTO remains unverified.** Strict full-GTO requests fail rather than fall back. See MATH_COVERAGE.md for the remaining scope.

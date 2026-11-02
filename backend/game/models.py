@@ -91,7 +91,12 @@ class HandExport(Model):
 
 
 class AnalysisRequest(Model):
-    solver: Literal["heuristic", "river_cfr"] = "heuristic"
+    strategy_requirement: Literal["supported", "full_gto"] = "supported"
+    diagnostics: bool = False
+    future_win: float = Field(default=0, ge=0, le=1_000_000_000)
+    future_loss: float = Field(default=0, ge=0, le=1_000_000_000)
+    equity_realisation: float = Field(default=1, ge=0, le=1)
+    solver: Literal["heuristic", "river_cfr", "holdem_cfr"] = "heuristic"
     hero_range: dict[str, float] | None = None
     solver_iterations: int = Field(default=1000, ge=1, le=100000)
     solver_budget_ms: int = Field(default=3000, ge=10, le=120000)

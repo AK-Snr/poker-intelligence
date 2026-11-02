@@ -1,0 +1,80 @@
+{
+  "protocol": {
+    "game": {
+      "stack": 12,
+      "small_blind": 1,
+      "big_blind": 2,
+      "bet_fractions": [
+        0.5,
+        1.0
+      ],
+      "include_all_in": true,
+      "raises_per_street": 2,
+      "cards": "rank_texture",
+      "button": 0
+    },
+    "deals": 256,
+    "seed": 20261102,
+    "opponents": [
+      "uniform",
+      "check_call",
+      "aggressive"
+    ],
+    "criterion": "Every simultaneous lower improvement bound must be strictly positive",
+    "alpha": 0.05,
+    "external_play_enabled": false
+  },
+  "protocol_sha256": "e4735be86b96710f3cb5ccd768bbb4c6d372180b90f029be1488daec0459a02e",
+  "populations": {
+    "uniform": {
+      "paired_deals": 256,
+      "mean_gain": 0.12890625,
+      "sample_variance": 13.373514093137254,
+      "simultaneous_confidence_interval": [
+        -3.0349931437292126,
+        3.2928056437292126
+      ],
+      "candidate_improves": false,
+      "familywise_alpha": 0.05,
+      "method": "bounded empirical Bernstein, Bonferroni across registered opponents",
+      "baseline_mean": 0.47265625,
+      "candidate_mean": 0.6015625
+    },
+    "check_call": {
+      "paired_deals": 256,
+      "mean_gain": -0.06640625,
+      "sample_variance": 3.860278799019608,
+      "simultaneous_confidence_interval": [
+        -2.88014443485046,
+        2.74733193485046
+      ],
+      "candidate_improves": false,
+      "familywise_alpha": 0.05,
+      "method": "bounded empirical Bernstein, Bonferroni across registered opponents",
+      "baseline_mean": -0.10546875,
+      "candidate_mean": -0.171875
+    },
+    "aggressive": {
+      "paired_deals": 256,
+      "mean_gain": 0.4375,
+      "sample_variance": 16.284313725490197,
+      "simultaneous_confidence_interval": [
+        -2.8046996312539574,
+        3.6796996312539574
+      ],
+      "candidate_improves": false,
+      "familywise_alpha": 0.05,
+      "method": "bounded empirical Bernstein, Bonferroni across registered opponents",
+      "baseline_mean": -0.98046875,
+      "candidate_mean": -0.54296875
+    }
+  },
+  "checkpoint_sha256": {
+    "baseline": "640b40ae8281dd044f12957331fc7001f474522133ea0fc05de53787190f53d9",
+    "candidate": "cc73cabe289cb3d2f4c557fdb842ecc3b05b54ffc670868e815249dafef2d361"
+  },
+  "promotion_gate_passed": false,
+  "production_model_modified": false,
+  "full_game_gto": false,
+  "scope": "Local finite Hold\u2019em abstraction and registered scripted holdouts only; no equilibrium or real-world strength claim"
+}

@@ -36,7 +36,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
         yield
         research_jobs.stop()
 
-    app = FastAPI(title="Poker Intelligence", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="Poker Intelligence", version="0.3.0", lifespan=lifespan)
     app.include_router(create_mock_router())
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
@@ -343,7 +343,17 @@ def create_app(db_path: str | None = None) -> FastAPI:
         folder = root / "artifacts" / "reports"
         if not folder.exists():
             folder = root / "research" / "reports"
-        allowed = ["river", "deep-cfr", "belief-search", "leduc", "cfr", "tournament"]
+        allowed = [
+            "river",
+            "deep-cfr",
+            "belief-search",
+            "leduc",
+            "cfr",
+            "tournament",
+            "holdem-cfr",
+            "recursive-belief",
+            "adaptive-kuhn",
+        ]
         return {
             name: json.loads((folder / (name + ".json")).read_text())
             for name in allowed

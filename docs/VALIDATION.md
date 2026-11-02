@@ -3,9 +3,9 @@
 Checks performed on Apple Silicon macOS with Python 3.14.7 and Node 22.23.1. An independent clean directory installed the frozen environment on Python 3.12.14 and built the frontend from `npm ci`.
 
 ## Integrated checks
-- `make check`: Ruff checks/formatting, mypy (60 source modules), TypeScript and production build, and the Python tests.
-- `PYTHONPATH=/tmp/probbot-open-spiel-reference make check`: all **188 Python tests pass**, including the independent Leduc and Deep CFR oracles.
-- `make e2e`: **9 real browser tests pass** using isolated backend8001/frontend5174. Tests cover create/card selection/analysis/ranges/action recording/replay/fork/export; unknown showdown reveal/full all-in runout/settlement/undo/import/profile recording; mobile/Escape focus; six-seat mobile overflow; advanced ante/rake/stable identities. Browser page-error assertions are enabled. Advanced flows additionally cover leaving now, adding a player/next-hand stack carry, real tournament completion/export and actual neural job completion.
+- `make check`: Ruff checks/formatting, mypy (71 source modules), TypeScript and production build, and the Python tests.
+- `PYTHONPATH=/tmp/probbot-open-spiel-reference make check`: all **235 Python tests pass**, including the independent Leduc and Deep CFR oracles.
+- `make e2e`: **11 real browser tests pass** using isolated backend8001/frontend5174. Tests cover create/card selection/analysis/ranges/action recording/replay/fork/export; unknown showdown reveal/full all-in runout/settlement/undo/import/profile recording; mobile/Escape focus; six-seat mobile overflow; advanced ante/rake/stable identities. Browser page-error assertions are enabled. Advanced flows additionally cover leaving now, adding a player/next-hand stack carry, real tournament completion/export and actual neural job completion.
 - Clean Python 3.12 environment: **80 pass, 1 optional skip**, then successful frontend production build.
 - One upstream Starlette deprecation warning concerns its current HTTPX-based test client. It does not affect runtime or test results; it is not hidden by warning filters.
 
@@ -45,3 +45,14 @@ Tournament tests check completion, 36 entrants, table balancing, levels/antes, o
 The standalone build includes a frozen Python engine, static interface and research reports. Swift compilation, ad-hoc signature verification and frozen loopback smoke tests are performed on Apple Silicon. Public signing/notarisation remains blocked on owner credentials; no signed distribution claim is made.
 
 The HTTP transport adds 19 actual-socket checks: dropped acknowledgements, exact retry identity, stale/conflicting revisions, hidden-card invariance, readonly recovery, terminal privacy, bounded capacity and redirect/external-host refusal. The packaged engine completed a real six-seat HTTP hand in 13 actions. Native creation/export/import and child shutdown were verified through the actual app. DMG checksum and ad-hoc signature verification passed.
+
+## Strategy expansion0.3
+All-street external-sampling CFR tests check all-in/runout settlement against an independent rank evaluator, legal finite bet abstraction, information invariance, exact one-big-blind regret updates, deterministic resume, budget abort atomicity and configuration rejection.
+
+Recursive belief tests check full-tree Kuhn convergence, private conditional values, zero-sum neural projection, checkpoint repeatability and recursive execution composition. An earlier evaluation that treated cutoff entries as uniform was corrected; the committed report re-solves descendants under updated public beliefs. Neural performance remains below classical.
+
+Adaptive response tests verify exact worst-case constraints, separate heldout gains and realization-equivalent mixture value linearity. The generic joint Bayesian filter tests explicit action likelihoods, public-card evidence, private conditioning, card compatibility, impossible-evidence rollback and canonical holdings.
+
+New browser checks cover the exact draw/range diagnostics, explicit future-payoff assumptions and experimental all-street checkpoint with unavailable EV labelled instead of invented.
+
+The model-promotion gate uses bounded empirical-Bernstein intervals with Bonferroni allocation over both tails and three frozen opponent populations. The game/seed/populations/criterion are hashed before evaluation, checkpoints are fingerprinted, seat swaps are grouped within each independent deal, and failed/uncertain results cannot modify the production model. A real 1,000-iteration challenger failed the recorded 256-paired-deal comparison.

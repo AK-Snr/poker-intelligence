@@ -2,7 +2,7 @@
 
 A local poker study desk and simulation laboratory for Apple Silicon. The React Copilot and autonomous **local simulator** share one decision service. It supports observed two- to six-player no-limit Hold’em hands, weighted-range equity, persistent hand histories, replay, variations and descriptive opponent profiles.
 
-The desk now includes continuous table management, multi-table tournaments, river CFR+ and actual Kuhn Deep CFR experiments. Default recommendations remain disclosed heuristics; the river solver’s equilibrium metric applies only to its one-bet river abstraction. Full no-limit equilibrium and full ReBeL are research gaps. External poker-platform play is disabled.
+The desk now includes continuous table management, multi-table tournaments, river CFR+ and actual Kuhn Deep CFR experiments. Default recommendations remain disclosed heuristics; the river solver’s equilibrium metric applies only to its one-bet river abstraction. Experimental all-street short-stack CFR, recursive Kuhn belief learning/search and exact constrained Kuhn adaptation are also implemented. Full no-limit equilibrium and full Hold’em ReBeL remain research gaps. External poker-platform play is disabled.
 
 ## Launch
 
@@ -30,6 +30,8 @@ Open **http://127.0.0.1:8000**. First launch installs locked dependencies and bu
 Click a seat or **Manage seats & players** to add, replace, remove or sit out a player. Choose **Left now** to fold them on their actual turn, or **Leave after hand** to finish first. Changes preserve existing pots and all-in rights. **Next hand** carries final stacks, rotates the dealer and clears cards. Pick your seat explicitly if the lineup changes.
 
 Open **Lab** for 2–36-player tournaments, saved checkpoints, payout/level controls and bounded neural training with progress/cancellation. In Advanced mode, select river CFR+ for supported heads-up river spots.
+
+Advanced analysis adds exact current made-hand range/nut comparisons, exact draw-category outcomes and optional future-payoff/realisation scenarios. These diagnostics preserve the distinction between showdown maths, assumptions and strategic guarantees. The all-street checkpoint requires matching heads-up starting stacks/blinds (bundled example:12 chips, blinds1/2, dealer seat1). Unsupported configurations fail explicitly; unseen states disclose a uniform fallback.
 
 Source data is stored at `artifacts/poker.db`; set `POKER_DB` before launch to choose another path. With the server stopped, copy the database for a backup, or export individual hands in the app. Do not copy a live SQLite file without its WAL; use SQLite's backup API for live backups.
 
@@ -67,7 +69,7 @@ uv run --frozen python -m scripts.train_leduc --iterations 100000
 uv run --frozen python -m scripts.profile --repetitions 30
 ```
 
-Reports are written to `artifacts/reports/`; checkpoints go to `artifacts/models/`. Kuhn exploitability is computed exactly in-process. Leduc's optional independent oracle uses OpenSpiel; see [validation](docs/VALIDATION.md). Without that oracle, Leduc reports leave exploitability unavailable rather than inventing it. Deep CFR and public-belief models are experimental and are not promoted over the stronger classical baseline. Advanced commands: `python -m scripts.train_river`, `python -m scripts.train_deep_cfr`, and `python -m scripts.simulate_tournament` (use the project environment; `--help` lists bounded options).
+Reports are written to `artifacts/reports/`; checkpoints go to `artifacts/models/`. Kuhn exploitability is computed exactly in-process. Leduc's optional independent oracle uses OpenSpiel; see [validation](docs/VALIDATION.md). Without that oracle, Leduc reports leave exploitability unavailable rather than inventing it. Deep CFR and public-belief models are experimental and are not promoted over the stronger classical baseline. Advanced commands: `python -m scripts.train_river`, `python -m scripts.train_deep_cfr`, `python -m scripts.train_holdem`, `python -m scripts.train_recursive`, `python -m scripts.evaluate_adaptive`, and `python -m scripts.simulate_tournament` (use the project environment; `--help` lists bounded options).
 
 Run an actual local HTTP simulated hand with `uv run --frozen python -m scripts.run_http_bot --players 6` while the app source server is running. The transport validates loopback addresses and preserves action identities across retry/acknowledgement.
 

@@ -1,27 +1,30 @@
 # Current state
 ## DONE
-- Version0.2: continuous Copilot table management, atomic next hand, stable identities, absent-player folds preserving all-in rights.
-- River CFR+ concrete public ranges, exact abstraction best response, LP reference and resumable checkpoint.
-- Actual Kuhn Deep CFR, independent OpenSpiel policy checks, fixed-policy neural public-belief search with heldout/OOD reports.
-- Multi-table tournaments2–36 entrants, chip/level/ante carry, balancing, prizes/ties, scoped ICM objective and checkpoint recovery.
-- Lab tournament controls, actual bounded neural jobs/progress/cancel/resume; Advanced river solver.
-- Local HTTP mock/controller:19 real-socket tests; frozen six-seat hand completed13 actions. External URLs/redirects rejected.
-- Standalone SwiftUI/WKWebView Apple Silicon app and47MB DMG: bundled runtime/reports/icon, native import/export, startup/retry, clean child shutdown verified.
-- Final make check:188 tests with independent OpenSpiel; Ruff/mypy60 modules/TypeScript/build pass. Nine browser tests pass. Python/npm audits0 known vulnerabilities.
-- Native app creation/export/import/quit verified; codesign and DMG checksum verified. Evidence artifacts/reports/release-0.2.json.
-- Source app restarted with current code at127.0.0.1:8000; original artifacts/poker.db preserved.
+- Version0.3: Copilot cash-table lifecycle, tournaments, local HTTP bot, standalone macOS app from0.2 retained.
+- All-street short-stack heads-up external-sampling CFR, legal bet/card abstraction, full runouts, deterministic checkpoints and strict compatible-config API lookup.
+- Bundled experimental checkpoint:100 iterations,200 complete traversals,0 aborts,2693 infosets. Unseen states use explicit uniform fallback; conditional EV/exploitability unavailable rather than invented.
+- Extended opportunity-counted3bet/4bet/flop-cbet/fold-to-raise/call/aggression/showdown, position stats and bet-size distributions; correction/idempotency and legacy records preserved.
+- Exact joint Bayesian range filter with declared action likelihoods, card removal, public updates, private conditioning and impossible-evidence rollback.
+- Exact current made-hand range/nut diagnostics, complete flop/turn draw-category enumeration, effective-stack/SPR and explicit future-payoff/realisation sensitivity in Advanced UI.
+- Recursive Kuhn public-belief self-play, private-value training and strategy search. Evaluation composes actual descendant re-solving, not uniform cutoff entries. Corrected heldout neural exploitability0.11343 vsclassical0.0002403; not promoted.
+- Exact constrained Bayesian adaptive Kuhn response, realization-equivalent mixing and separate scripted holdouts: gains0.19163–0.19960 ante chips/hand; worst-case deterioration<=0.1 vsbaseline. No Hold’em transfer claim.
+- Frozen paired Hold’em promotion protocol:1000-iteration challenger/256 new deal groups/3 opponents, two-sided Bonferroni empirical-Bernstein bounds; gate fails, bundled model unchanged.
+- Strict full_gto request rejects all uncertified Hold’em engines. Every decision response declares scoped guarantee; no silent substitution.
+- Final make check:235 Python tests with independent OpenSpiel;71 modules mypy/Ruff/TS/build pass.11 browser tests pass; new flows/screenshots inspected.
+- Updated standalone0.3 app/DMG: frozen checkpoint/reports/UI/strict-GTO rejection verified with PATH=/usr/bin:/bin and empty PYTHONPATH. Signature and DMG checks pass.
+- Evidence artifacts/reports/release-0.3.json; source app at127.0.0.1:8000, original DB preserved.
 ## IN PROGRESS
-- None in the delivered0.2 supported scope. Full master research scope remains incomplete as listed below.
+- Full requested research scope remains incomplete; no full Hold’em GTO certificate exists.
 ## NEXT
-- Use docs/MATH_COVERAGE.md as the precise implemented/partial/missing mathematical and strategy checklist.
-- Full preflop/future-street/stack-depth Hold’em solving, calibrated opponent inference/adaptation, complete decision features and strong independent strategy validation remain research work.
-- Full ReBeL/safe subgame solving and formal champion/challenger holdout programme remain open; do not label existing scoped models equivalent.
+- docs/MATH_COVERAGE.md is the precise implemented/partial/missing checklist.
+- Unrestricted Hold’em equilibrium, calibrated learned Hold’em action likelihoods/drift, validated adaptive Hold’em strength, safe neural subgame solving/full Hold’em ReBeL, stack interpolation and stronger independent leagues remain open.
+- General adaptive precision, earlier-street exhaustive equity and AIVAT remain unsupported.
 ## BLOCKED
-- Public notarised macOS distribution needs owner’s Developer ID Application certificate and notarytool keychain profile; scripts/notarize_macos.sh resumes signing. Only Apple Development identity installed.
-- Real-platform play needs written platform permission and supported interface; disabled. Local mock sessions are ephemeral, not process-restart durable.
+- Notarised public distribution needs owner’s Developer ID Application certificate and notarytool profile; scripts/notarize_macos.sh resumes signing. Local build ad-hoc signed.
+- External-platform play needs explicit platform permission and supported interface; disabled.
 ## IMPORTANT DECISIONS
-- River guarantee applies only to zero-rake heads-up one-bet fold/call abstraction. Default Hold’em model is heuristic.
-- Deep CFR is genuine Kuhn; belief search evaluates fixed policies, not full ReBeL. Classical stronger model retained.
-- Seat changes queue for next hand; explicit Left now folds only on actual turn; stacks/identity/pots remain validated.
-- Source data artifacts/poker.db; native data ~/Library/Application Support/Poker Intelligence. Browser tests use isolated8001/5174.
-- Build outputs ignored: build/macos/Poker Intelligence.app and Poker-Intelligence-arm64.dmg. Rebuild scripts/build_macos.sh.
+- Never equate all-street coverage, neural training, positive small-game gains or passing tests with global GTO.
+- River exact best-response metric applies only to zero-rake one-bet HU abstraction. Default Hold’em remains a disclosed heuristic.
+- Neural and sampled models remain experimental when heldout/certification gates fail. No automated model promotion on small samples.
+- Source data artifacts/poker.db; native data ~/Library/Application Support/Poker Intelligence. E2E isolated8001/5174.
+- Build outputs ignored at build/macos/Poker Intelligence.app and Poker-Intelligence-arm64.dmg. Rebuild scripts/build_macos.sh.

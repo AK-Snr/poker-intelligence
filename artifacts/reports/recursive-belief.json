@@ -1,0 +1,379 @@
+{
+  "game": "kuhn",
+  "algorithm": "recursive-public-belief-learning-and-CFR-search",
+  "training_examples": 134,
+  "rounds": 3,
+  "seed": 17,
+  "training_mse": [
+    0.008928754941223058,
+    0.011413979625315103,
+    0.007435159936413243
+  ],
+  "full_rebel_replication": false,
+  "full_game_gto": false,
+  "scope": "Kuhn ReBeL-inspired research; neural errors and finite search are not safe-resolving certified",
+  "independent_heldout": [
+    {
+      "reference": {
+        "value_player_zero": -0.01927539665172473,
+        "exploitability": 4.317363057765311e-05,
+        "best_responses": [
+          -0.01925541800748143,
+          0.019341765268636735
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.04625370080983726,
+        "exploitability": 0.015055073499610244,
+        "best_responses": [
+          -0.018713631067941494,
+          0.04882377806716198
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.01918220040809515,
+        "exploitability": 0.00019568344036827168,
+        "best_responses": [
+          -0.019053806353858616,
+          0.01944517323459516
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.09544738169325438
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.3090448967529092,
+        "exploitability": 1.5328444408269082e-05,
+        "best_responses": [
+          -0.30903592867118734,
+          0.3090665855600039
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.35093767348037197,
+        "exploitability": 0.43395072331248474,
+        "best_responses": [
+          0.5162307842357945,
+          0.35167066238917494
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.30906565345131454,
+        "exploitability": 9.091065858329861e-05,
+        "best_responses": [
+          -0.3090085383927229,
+          0.3091903597098895
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.1382301161332521
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.42929885972068166,
+        "exploitability": 1.0272442060310638e-05,
+        "best_responses": [
+          -0.42928102213511843,
+          0.42930156701923905
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.4317564669658341,
+        "exploitability": 0.0014568029968755336,
+        "best_responses": [
+          -0.4290674093089957,
+          0.43198101530274674
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.42938551341984177,
+        "exploitability": 6.40111128387133e-05,
+        "best_responses": [
+          -0.429274366566636,
+          0.4294023887923134
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.3187194041083388
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.2607641683584109,
+        "exploitability": 4.037263751055509e-05,
+        "best_responses": [
+          -0.26069920592851903,
+          0.26077995120354014
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.2623144868109955,
+        "exploitability": 0.056009456943954206,
+        "best_responses": [
+          -0.23585793704417102,
+          0.34787685093207943
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.2609017763259399,
+        "exploitability": 0.00027298258757851857,
+        "best_responses": [
+          -0.2606175966707558,
+          0.26116356184591283
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.06042558241344856
+    },
+    {
+      "reference": {
+        "value_player_zero": 0.21542110177075566,
+        "exploitability": 7.269638828084901e-05,
+        "best_responses": [
+          0.2155101165058156,
+          -0.21536472372925392
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": 0.2042732682430347,
+        "exploitability": 0.13063276280256375,
+        "best_responses": [
+          0.3616129344407798,
+          -0.1003474088356523
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": 0.21536311452402507,
+        "exploitability": 0.0003572101473801603,
+        "best_responses": [
+          0.21596107628171002,
+          -0.2152466559869497
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.15300710321227506
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.13858341838940325,
+        "exploitability": 0.00033973358969022205,
+        "best_responses": [
+          -0.13840213486283476,
+          0.1390816020422152
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.18687253514177693,
+        "exploitability": 0.19917937042752504,
+        "best_responses": [
+          0.21046457845092892,
+          0.18789416240412113
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.13859057198750246,
+        "exploitability": 0.0007824500214546476,
+        "best_responses": [
+          -0.1380574234114736,
+          0.13962232345438289
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.18753118274135896
+    },
+    {
+      "reference": {
+        "value_player_zero": 0.038520320245418294,
+        "exploitability": 1.643515803972928e-05,
+        "best_responses": [
+          0.038549055895209516,
+          -0.03851618557913006
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": 0.024789777181621453,
+        "exploitability": 0.0634375139670372,
+        "best_responses": [
+          0.13635533635081087,
+          -0.009480308416736472
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": 0.038380851867713006,
+        "exploitability": 0.00010247813228400626,
+        "best_responses": [
+          0.03856000346393346,
+          -0.038355047199365444
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.09548078600970883
+    },
+    {
+      "reference": {
+        "value_player_zero": 0.6139237835147384,
+        "exploitability": 2.841889018334598e-05,
+        "best_responses": [
+          0.6139658414746292,
+          -0.6139090036942625
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": 0.6017183808612367,
+        "exploitability": 0.028765636698209862,
+        "best_responses": [
+          0.6572582670046727,
+          -0.599726993608253
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": 0.6139056486147844,
+        "exploitability": 6.504589420169848e-05,
+        "best_responses": [
+          0.6139737066844191,
+          -0.6138436148960157
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.27688738553245373
+    },
+    {
+      "reference": {
+        "value_player_zero": 0.20789397120782105,
+        "exploitability": 0.00010062967280677348,
+        "best_responses": [
+          0.20796740133453373,
+          -0.20776614198892018
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": 0.21750540602748192,
+        "exploitability": 0.09831559705990733,
+        "best_responses": [
+          0.3643389138921982,
+          -0.16770771977238352
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": 0.20787164304042816,
+        "exploitability": 0.00037616509190463443,
+        "best_responses": [
+          0.20833473845310763,
+          -0.20758240826929836
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.1413046453098989
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.3234314461217767,
+        "exploitability": 0.00019816199595551476,
+        "best_responses": [
+          -0.3232401620382571,
+          0.32363648603016815
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.2631435871488903,
+        "exploitability": 0.15904110682500427,
+        "best_responses": [
+          -0.09716073544313222,
+          0.4152429490931408
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.32348047116154655,
+        "exploitability": 0.00041057676511138674,
+        "best_responses": [
+          -0.32290086944633123,
+          0.323722022976554
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.06827445799542166
+    },
+    {
+      "reference": {
+        "value_player_zero": 0.4281313489418762,
+        "exploitability": 3.715698112111143e-05,
+        "best_responses": [
+          0.42818008530018803,
+          -0.4281057713379458
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": 0.4420259296369666,
+        "exploitability": 0.08511485889375597,
+        "best_responses": [
+          0.5674149904960941,
+          -0.39718527270858217
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": 0.42812254400749716,
+        "exploitability": 7.31743493282977e-05,
+        "best_responses": [
+          0.4281935835576955,
+          -0.4280472348590389
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.20261716082585496
+    },
+    {
+      "reference": {
+        "value_player_zero": -0.11479572104846325,
+        "exploitability": 1.491870944447804e-05,
+        "best_responses": [
+          -0.11477582759601201,
+          0.11480566501490097
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "neural_depth_one": {
+        "value_player_zero": -0.10987483976353796,
+        "exploitability": 0.09023327827009248,
+        "best_responses": [
+          0.051635071290206946,
+          0.128831485249978
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "classical_full_tree": {
+        "value_player_zero": -0.11485944889347732,
+        "exploitability": 9.296359989657832e-05,
+        "best_responses": [
+          -0.11473548000172185,
+          0.114921407201515
+        ],
+        "scope": "Exact Kuhn subgame best response; not Hold\u2019em"
+      },
+      "private_value_rmse": 0.15273695108969348
+    }
+  ],
+  "promoted": false,
+  "evaluation": "Exact information-set-consistent Kuhn best responses of composed recursive execution; finite reference CFR, distinct heldout prior seed"
+}

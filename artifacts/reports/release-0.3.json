@@ -1,0 +1,39 @@
+{
+  "version": "0.3.0",
+  "client_date": "2026-11-02",
+  "python_tests": 235,
+  "browser_tests": 11,
+  "typechecked_modules": 71,
+  "independent_reference": "OpenSpiel2.0.2 for defined small-game tests",
+  "checks": [
+    "Ruff lint/format",
+    "mypy",
+    "TypeScript",
+    "production build",
+    "real browser math/checkpoint flows",
+    "frozen bundle health/UI/research/model lookup with no runtime PATH/PYTHONPATH",
+    "strict full-GTO rejection",
+    "codesign strict/deep verification",
+    "DMG checksum verification"
+  ],
+  "full_holdem_gto_certified": false,
+  "model_promotion": false,
+  "research_reports": [
+    "holdem-cfr",
+    "recursive-belief",
+    "adaptive-kuhn",
+    "holdem-promotion"
+  ],
+  "scope": "docs/MATH_COVERAGE.md",
+  "sha256": {
+    "pyproject.toml": "5cb6e94ab67b271dddb94e4af5ffcd1ff260c58cbe700197c5c6de8fc3cc18fe",
+    "uv.lock": "f1a84276a9e642f732d0d054c18710e52568cdc10069d961a4e17b3eb8ce85cb",
+    "backend/api/main.py": "eca3ffa8fab54a193c62729d8cf098001486d43b9f036d8c2c7020c501f4f23c",
+    "backend/decisions/policy.py": "a8d806f14bcb0e17efc753e72d29e9cbe2177b8ca763fca4bc67bd32b19db223",
+    "backend/solvers/holdem.py": "079d85612c8cdd19268a45b1bbf5c1adc2a82255c3bd80204e3925bf5dc64800",
+    "backend/neural/recursive.py": "221bb2d61b6e2385f45d55c60ef9f32b0d7c4876b458541a9b032ab8acf6873a",
+    "artifacts/models/holdem-cfr.json": "640b40ae8281dd044f12957331fc7001f474522133ea0fc05de53787190f53d9",
+    "artifacts/models/recursive-belief.json": "b01497e2bd74eac032764b633ed002ba2889a3cfd171d2f7e4e953bac313fdaf",
+    "build/macos/Poker-Intelligence-arm64.dmg": "ae98dac6cfbac6ec8f3726e4f467c324c2eb1aea92329c44728c2190623f709f"
+  }
+}

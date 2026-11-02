@@ -1,0 +1,174 @@
+{
+  "policy": {
+    "0:": [
+      0.9777885408132847,
+      0.02221145918671532
+    ],
+    "0:p": [
+      0.6666905271332428,
+      0.33330947286675716
+    ],
+    "0:b": [
+      0.9999999600079984,
+      3.999200159968006e-08
+    ],
+    "0:pb": [
+      0.999999997954977,
+      2.0450230254496655e-09
+    ],
+    "1:": [
+      0.09999991006924853,
+      0.9000000899307514
+    ],
+    "1:p": [
+      0.999999600079984,
+      3.9992001599680055e-07
+    ],
+    "1:b": [
+      0.6666180977927093,
+      0.33338190220729075
+    ],
+    "1:pb": [
+      0.444316569857044,
+      0.5556834301429561
+    ],
+    "2:": [
+      0.0333118868728792,
+      0.9666881131271208
+    ],
+    "2:p": [
+      1.1997600479904017e-07,
+      0.9999998800239952
+    ],
+    "2:b": [
+      3.999200159968006e-08,
+      0.9999999600079984
+    ],
+    "2:pb": [
+      6.002662315751251e-08,
+      0.999999939973377
+    ]
+  },
+  "mix": 0.9,
+  "posterior_expected_value": 0.313073398124417,
+  "worst_case_value": -0.1555594876308172,
+  "baseline_worst_case_value": -0.055594876308172246,
+  "max_worst_case_loss": 0.1,
+  "exploitability": 0.05000999352089011,
+  "scope": "Exact Kuhn guarantee for selected player only; Hold'em adaptation unvalidated",
+  "labelled_training_observations": 3000,
+  "posterior": {
+    "0:": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    },
+    "0:p": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.9342689491439906,
+        0.970678913807848
+      ]
+    },
+    "0:b": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.9295584051289485,
+        0.9674504432625869
+      ]
+    },
+    "0:pb": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    },
+    "1:": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    },
+    "1:p": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.8996389463627503,
+        0.9457688272600918
+      ]
+    },
+    "1:b": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.9225554754542465,
+        0.9625451150423207
+      ]
+    },
+    "1:pb": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    },
+    "2:": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    },
+    "2:p": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.9225554754542465,
+        0.9625451150423207
+      ]
+    },
+    "2:b": {
+      "observations": 500,
+      "bet_probability_95": [
+        0.9225554754542465,
+        0.9625451150423207
+      ]
+    },
+    "2:pb": {
+      "observations": 0,
+      "bet_probability_95": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "independent_heldout": [
+    {
+      "opponent_bet_call_probability": 0.75,
+      "baseline_value": 0.1204114630540758,
+      "challenger_value": 0.3120411463054075,
+      "gain": 0.19162968325133173
+    },
+    {
+      "opponent_bet_call_probability": 0.85,
+      "baseline_value": 0.11672276554831611,
+      "challenger_value": 0.31167227655483165,
+      "gain": 0.19494951100651553
+    },
+    {
+      "opponent_bet_call_probability": 0.9,
+      "baseline_value": 0.11487841679543624,
+      "challenger_value": 0.31148784167954363,
+      "gain": 0.19660942488410738
+    },
+    {
+      "opponent_bet_call_probability": 0.99,
+      "baseline_value": 0.11155858904025255,
+      "challenger_value": 0.31115585890402514,
+      "gain": 0.19959726986377258
+    }
+  ],
+  "evaluation": "Exact all-deal policy values, separate scripted opponent profiles, no Monte Carlo uncertainty",
+  "holdem_strategy_promoted": false
+}

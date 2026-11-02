@@ -69,6 +69,24 @@ type OpponentStats = {
   >;
 };
 type Analysis = {
+  diagnostics?: {
+    stack_to_pot_ratio?: number;
+    public_ranges?: {
+      range_advantage: number;
+      nut_advantage: number;
+      scope: string;
+    };
+    draws?: {
+      current_category: string;
+      category_improvement_probability: number;
+      scope: string;
+    };
+    payoff_sensitivity?: {
+      scenario_ev: number;
+      future_win_needed_to_break_even: number | null;
+      scope: string;
+    };
+  };
   model: string;
   solver?: { iterations: number; exploitability: number };
   action: string;
@@ -84,7 +102,7 @@ type Analysis = {
     action: string;
     amount?: number;
     probability: number;
-    ev: number;
+    ev: number | null;
   }[];
   pot_odds: number;
   explanation: string[];
@@ -181,6 +199,9 @@ export default function App() {
     [help, setHelp] = useState(false),
     [lab, setLab] = useState(false),
     [solver, setSolver] = useState("heuristic"),
+    [futureWin, setFutureWin] = useState(0),
+    [futureLoss, setFutureLoss] = useState(0),
+    [realisation, setRealisation] = useState(100),
     [manageSeats, setManageSeats] = useState(false),
     [managedSeat, setManagedSeat] = useState<number | undefined>(undefined);
   const [count, setCount] = useState(6),
@@ -1112,11 +1133,21 @@ export default function App() {
                   }}
                 >
                   <option value="heuristic">Showdown EV baseline</option>
+                  <option value="holdem_cfr">
+                    Experimental all-street checkpoint
+                  </option>
                   <option value="river_cfr">
                     River CFR+ (heads-up, zero rake)
                   </option>
                 </select>
               </label>
+              {solver === "holdem_cfr" && (
+                <p className="hint">
+                  Requires an exactly matching trained heads-up stack/blind
+                  configuration. Unseen states have an explicit uniform
+                  fallback. No full GTO certification.
+                </p>
+              )}
               {solver === "river_cfr" && (
                 <p className="hint">
                   Public ranges, selected bet sizes, fold/call responses.
@@ -1138,6 +1169,47 @@ export default function App() {
                   ))}
                 </select>
               </label>
+              <details>
+                <summary>Future-payoff sensitivity</summary>
+                <p className="hint">
+                  Optional what-if assumptions, not learned forecasts. These
+                  change the scenario diagnostic; they do not change the
+                  strategy model’s action values.
+                </p>
+                <label className="field">
+                  Extra net chips when winning
+                  <input
+                    aria-label="Future winning payoff"
+                    type="number"
+                    min="0"
+                    max="1000000000"
+                    value={futureWin}
+                    onChange={(e) => setFutureWin(Number(e.target.value))}
+                  />
+                </label>
+                <label className="field">
+                  Extra net chips when losing
+                  <input
+                    aria-label="Future losing cost"
+                    type="number"
+                    min="0"
+                    max="1000000000"
+                    value={futureLoss}
+                    onChange={(e) => setFutureLoss(Number(e.target.value))}
+                  />
+                </label>
+                <label className="field">
+                  Showdown share realised (%)
+                  <input
+                    aria-label="Equity realisation percent"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={realisation}
+                    onChange={(e) => setRealisation(Number(e.target.value))}
+                  />
+                </label>
+              </details>
               <button
                 className="setting-row"
                 disabled={!hand}
@@ -1191,6 +1263,10 @@ export default function App() {
                     revision: hand.revision,
                     seed: 42,
                     samples,
+                    diagnostics: advanced,
+                    future_win: advanced ? futureWin : 0,
+                    future_loss: advanced ? futureLoss : 0,
+                    equity_realisation: advanced ? realisation / 100 : 1,
                     dead_cards: dead,
                     ranges,
                     profile,
@@ -1258,8 +1334,9 @@ export default function App() {
                       <i style={{ width: pct(a.probability) }} />
                     </div>
                     <small>
-                      Estimated EV {a.ev >= 0 ? "+" : ""}
-                      {a.ev.toFixed(2)} chips
+                      {a.ev === null
+                        ? "EV not estimated by this model"
+                        : `Estimated EV ${a.ev >= 0 ? "+" : ""}${a.ev.toFixed(2)} chips`}
                     </small>
                   </div>
                 ))}
@@ -1267,6 +1344,62 @@ export default function App() {
               <p>
                 Pot odds <strong>{pct(analysis.pot_odds)}</strong>
               </p>
+              {advanced && analysis.diagnostics && (
+                <details>
+                  <summary>Range, draws & payoff maths</summary>
+                  {analysis.diagnostics.stack_to_pot_ratio != null && (
+                    <p>
+                      Stack / pot:{" "}
+                      {analysis.diagnostics.stack_to_pot_ratio.toFixed(2)}
+                    </p>
+                  )}
+                  {analysis.diagnostics.public_ranges && (
+                    <>
+                      <p>
+                        Current made-hand range advantage:{" "}
+                        {pct(
+                          analysis.diagnostics.public_ranges.range_advantage,
+                        )}
+                      </p>
+                      <p>
+                        Absolute nut-mass advantage:{" "}
+                        {pct(analysis.diagnostics.public_ranges.nut_advantage)}
+                      </p>
+                      <p>{analysis.diagnostics.public_ranges.scope}</p>
+                    </>
+                  )}
+                  {analysis.diagnostics.draws && (
+                    <>
+                      <p>
+                        {analysis.diagnostics.draws.current_category} · category
+                        improves by river:{" "}
+                        {pct(
+                          analysis.diagnostics.draws
+                            .category_improvement_probability,
+                        )}
+                      </p>
+                      <p>{analysis.diagnostics.draws.scope}</p>
+                    </>
+                  )}
+                  {analysis.diagnostics.payoff_sensitivity && (
+                    <>
+                      <p>
+                        Scenario call EV:{" "}
+                        {analysis.diagnostics.payoff_sensitivity.scenario_ev.toFixed(
+                          2,
+                        )}{" "}
+                        chips. Additional winning payoff needed to make calling
+                        break even:{" "}
+                        {analysis.diagnostics.payoff_sensitivity.future_win_needed_to_break_even?.toFixed(
+                          2,
+                        ) ?? "No finite amount"}{" "}
+                        chips
+                      </p>
+                      <p>{analysis.diagnostics.payoff_sensitivity.scope}</p>
+                    </>
+                  )}
+                </details>
+              )}
               {analysis.explanation.map((x, i) => (
                 <p key={i}>{x}</p>
               ))}

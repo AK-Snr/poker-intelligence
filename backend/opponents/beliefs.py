@@ -24,7 +24,20 @@ _FIELDS = {
     "facing_bet",
     "folded_to_bet",
     "aggressive",
+    "trials",
+    "bet_sizes",
 }
+_METRICS = (
+    "three_bet",
+    "four_bet",
+    "continuation_bet",
+    "fold_to_raise",
+    "call",
+    "bet_or_raise",
+    "went_to_showdown",
+    "won_showdown",
+)
+_REQUIRED = {"observation_id", "hand_id", "position", "vpip", "pfr", "facing_bet", "folded_to_bet"}
 _FLAGS = ("vpip", "pfr", "facing_bet", "folded_to_bet")
 _PRIORS = {
     "unknown": {
@@ -74,11 +87,7 @@ def _text(value, name, maximum=128):
 
 
 def _observation(value):
-    if (
-        not isinstance(value, dict)
-        or set(value) - _FIELDS
-        or not (_FIELDS - {"aggressive"}) <= set(value)
-    ):
+    if not isinstance(value, dict) or set(value) - _FIELDS or not _REQUIRED <= set(value):
         raise ValueError("observation has missing or unsupported fields")
     result = dict(value)
     for field in ("observation_id", "hand_id", "position"):
@@ -92,6 +101,39 @@ def _observation(value):
         raise ValueError("PFR requires VPIP")
     if result["folded_to_bet"] and not result["facing_bet"]:
         raise ValueError("folded_to_bet requires facing_bet")
+    trials = result.get("trials", {})
+    if not isinstance(trials, dict) or set(trials) - set(_METRICS):
+        raise ValueError("Unsupported opportunity-counted metric")
+    for entries in trials.values():
+        if not isinstance(entries, list) or len(entries) > 1000:
+            raise ValueError("Metric trials must be a bounded list")
+        ids = set()
+        for entry in entries:
+            if not isinstance(entry, dict) or set(entry) != {"id", "success"}:
+                raise ValueError("Trials require id and boolean success")
+            _text(entry["id"], "trial id", 100)
+            if type(entry["success"]) is not bool or entry["id"] in ids:
+                raise ValueError("Trials must have unique IDs and boolean outcomes")
+            ids.add(entry["id"])
+    sizes = result.get("bet_sizes", [])
+    if not isinstance(sizes, list) or len(sizes) > 1000:
+        raise ValueError("Bet sizes must be a bounded list")
+    ids = set()
+    for size in sizes:
+        keys = {"id", "street", "amount", "raise_to", "pot_before", "call_amount"}
+        if not isinstance(size, dict) or set(size) != keys:
+            raise ValueError("Invalid bet-size fields")
+        _text(size["id"], "bet size id", 100)
+        if size["id"] in ids or size["street"] not in ("preflop", "flop", "turn", "river"):
+            raise ValueError("Invalid or duplicate bet-size event")
+        ids.add(size["id"])
+        if any(
+            type(size[k]) is not int or not 0 <= size[k] <= 6_000_000_000
+            for k in ("amount", "raise_to", "pot_before", "call_amount")
+        ):
+            raise ValueError("Bet sizes require nonnegative integer chips")
+        if not 0 < size["amount"] <= size["raise_to"] or size["call_amount"] >= size["amount"]:
+            raise ValueError("Aggressive wager must invest more than its call amount")
     return result
 
 
@@ -177,10 +219,11 @@ class OpponentStore:
             )
         return bool(cursor.rowcount)
 
-    def profile(self, player_id):
-        observations = self.export(player_id)
+    def _summarize(self, observations):
         hands: dict[str, dict[str, bool]] = {}
         positions: dict[str, set[str]] = {}
+        advanced: dict[str, dict[tuple[str, str], bool]] = {name: {} for name in _METRICS}
+        sizes: dict[tuple[str, str], dict] = {}
         for item in observations:
             hand = hands.setdefault(
                 item["hand_id"], {key: False for key in (*_FLAGS, "aggressive", "raise_known")}
@@ -190,6 +233,12 @@ class OpponentStore:
             if "aggressive" in item:
                 hand["aggressive"] |= item["aggressive"]
                 hand["raise_known"] = True
+            for name, entries in item.get("trials", {}).items():
+                for entry in entries:
+                    key = (item["hand_id"], entry["id"])
+                    advanced[name][key] = advanced[name].get(key, False) or entry["success"]
+            for entry in item.get("bet_sizes", []):
+                sizes[(item["hand_id"], entry["id"])] = entry
             # Seat history preserves every observed hand/position, deduplicated.
             positions.setdefault(item["position"], set()).add(item["hand_id"])
         count = len(hands)
@@ -205,9 +254,11 @@ class OpponentStore:
             "raise": sum(h["raise_known"] for h in hands.values()),
             "fold_to_bet": sum(h["facing_bet"] for h in hands.values()),
         }
+        successes.update({name: sum(entries.values()) for name, entries in advanced.items()})
+        opportunities.update({name: len(entries) for name, entries in advanced.items()})
         stats: dict[str, dict[str, Any]] = {}
         for name, success in successes.items():
-            a, b = _PRIORS[self.prior][name]
+            a, b = _PRIORS[self.prior].get(name, (1.0, 1.0))
             trials = opportunities[name]
             posterior = (a + success, b + trials - success)
             tail = (1 - self.credible_mass) / 2
@@ -222,6 +273,52 @@ class OpponentStore:
                 "posterior_alpha": posterior[0],
                 "posterior_beta": posterior[1],
             }
+        return count, opportunities, stats, positions, list(sizes.values())
+
+    @staticmethod
+    def _sizes(entries):
+        def distribution(values):
+            values = sorted(values)
+            if not values:
+                return {"count": 0, "mean": None, "median": None, "q25": None, "q75": None}
+
+            def quantile(fraction):
+                index = (len(values) - 1) * fraction
+                lower = int(index)
+                return values[lower] + (values[min(lower + 1, len(values) - 1)] - values[lower]) * (
+                    index - lower
+                )
+
+            return {
+                "count": len(values),
+                "mean": sum(values) / len(values),
+                "median": quantile(0.5),
+                "q25": quantile(0.25),
+                "q75": quantile(0.75),
+            }
+
+        return {
+            "invested_chips": distribution([entry["amount"] for entry in entries]),
+            "pot_fraction": distribution(
+                [
+                    (entry["amount"] - entry["call_amount"])
+                    / (entry["pot_before"] + entry["call_amount"])
+                    for entry in entries
+                    if entry["pot_before"] + entry["call_amount"] > 0
+                ]
+            ),
+            "by_street": {
+                street: distribution(
+                    [entry["amount"] for entry in entries if entry["street"] == street]
+                )
+                for street in ("preflop", "flop", "turn", "river")
+            },
+            "definition": "Investment is total added chips; pot fraction is raise increment beyond call divided by pot after call. These are descriptive samples, not a fitted distribution.",
+        }
+
+    def profile(self, player_id):
+        observations = self.export(player_id)
+        count, opportunities, stats, positions, sizes = self._summarize(observations)
         participation = stats["vpip"]["credible_interval"]
         aggression = stats["raise"]["credible_interval"]
         return {
@@ -235,6 +332,26 @@ class OpponentStore:
                 {"position": position, "hands": len(ids), "hand_ids": sorted(ids)}
                 for position, ids in sorted(positions.items())
             ],
+            "bet_size_distributions": self._sizes(sizes),
+            "position_stats": {
+                position: {
+                    "hands": len(ids),
+                    "stats": self._summarize(
+                        [item for item in observations if item["position"] == position]
+                    )[2],
+                }
+                for position, ids in sorted(positions.items())
+            },
+            "metric_definitions": {
+                "three_bet": "Preflop action facing exactly one voluntary raise, with a legal raise available.",
+                "four_bet": "Preflop action facing exactly two voluntary raises, with a legal raise available.",
+                "continuation_bet": "Flop action of the last preflop raiser before any flop wager, with a legal bet available; donk-led flops excluded.",
+                "fold_to_raise": "Each decision facing a voluntary raise rather than an opening postflop bet.",
+                "went_to_showdown": "Contested showdown among players who saw the flop.",
+                "won_showdown": "Any gross pot receipt at a contested showdown, including split/side pots.",
+                "call": "Calls divided by decisions facing a wager.",
+                "bet_or_raise": "Aggressive actions divided by decisions with legal betting/raising available.",
+            },
             "tendencies": {
                 "participation": "tight"
                 if count >= 20 and participation[1] < 0.25
@@ -247,5 +364,5 @@ class OpponentStore:
                 if opportunities["raise"] >= 20 and aggression[0] > 0.5
                 else "uncertain",
             },
-            "limitations": "Descriptive independent Bernoulli model; repeated events merge per hand, missing raise observations excluded. No causal or hidden-card inference.",
+            "limitations": "Descriptive Beta-Bernoulli model. Legacy metrics merge per hand; advanced opportunities deduplicate stable trial IDs within hands. Missing advanced data is unobserved, not a negative. Repeated decisions within a hand are correlated, so opportunity intervals can understate uncertainty. New metric priors are weak uniform priors, not calibrated archetypes. No causal, hidden-card or calibrated strategy-improvement claim.",
         }

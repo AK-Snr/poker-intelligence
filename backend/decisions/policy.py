@@ -12,6 +12,16 @@ MODEL = "holdem-showdown-heuristic-v2"
 
 
 def decide(view: dict, request: AnalysisRequest) -> dict:
+    if request.strategy_requirement == "full_gto":
+        raise ValueError(
+            "Full-game GTO is not certified for this Hold’em game. Scoped river CFR and experimental all-street abstractions cannot satisfy this requirement."
+        )
+    if request.solver == "holdem_cfr":
+        from backend.decisions.holdem import holdem_decision
+
+        return holdem_decision(
+            view, decide(view, request.model_copy(update={"solver": "heuristic"}))
+        )
     if request.solver == "river_cfr":
         from backend.decisions.river import river_decision
 
@@ -127,7 +137,37 @@ def decide(view: dict, request: AnalysisRequest) -> dict:
         a["probability"] = w / sum(weights)
     chosen = max(actions, key=lambda a: a["ev"])
     odds = call / (eligible_pot or 1) if call else 0
+    from backend.strategy.metrics import draw_outcomes, payoff_sensitivity, range_comparison
+
+    diagnostics = {}
+    if request.diagnostics:
+        diagnostics["payoff_sensitivity"] = payoff_sensitivity(
+            equity,
+            eligible_pot - rake(eligible_pot),
+            call,
+            future_win=request.future_win,
+            future_loss=request.future_loss,
+            realisation=request.equity_realisation,
+        )
+        diagnostics["effective_stacks"] = {
+            str(i): min(players[hero]["stack"], p["stack"])
+            for i, p in enumerate(players)
+            if i in opponents
+        }
+        diagnostics["stack_to_pot_ratio"] = (
+            min(players[hero]["stack"], max(players[i]["stack"] for i in opponents)) / pot
+            if pot
+            else None
+        )
+        if len(view["board"]) >= 3:
+            diagnostics["draws"] = draw_outcomes(view["hero_cards"], view["board"], dead)
+            if len(opponents) == 1:
+                diagnostics["public_ranges"] = range_comparison(
+                    view["board"], request.hero_range, ranges[0], dead
+                )
     return {
+        "guarantee": {"kind": "heuristic", "full_game_gto": False, "exploitability": None},
+        "diagnostics": diagnostics,
         "model": MODEL,
         "action": chosen["action"],
         "amount": chosen["amount"],

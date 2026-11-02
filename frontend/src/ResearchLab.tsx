@@ -38,6 +38,13 @@ type Job = {
   } | null;
 };
 type Reports = {
+  "holdem-cfr"?: {
+    iterations: number;
+    information_sets: number;
+    abstraction: { stack: number };
+  };
+  "recursive-belief"?: { training_examples: number; promoted: boolean };
+  "adaptive-kuhn"?: { worst_case_value: number; max_worst_case_loss: number };
   river?: { exploitability: number; iterations: number };
   "deep-cfr"?: {
     deep_cfr: { exploitability: number; iterations: number };
@@ -273,6 +280,44 @@ export default function ResearchLab({ onClose }: { onClose: () => void }) {
                   {reports.river.exploitability.toFixed(5)} chips/hand in the
                   selected betting abstraction. Use Advanced → Strategy engine
                   on a heads-up, zero-rake river.
+                </p>
+              </>
+            )}
+            {reports["holdem-cfr"] && (
+              <>
+                <h4>Experimental all-street Hold’em</h4>
+                <p>
+                  {reports["holdem-cfr"].iterations} iterations ·{" "}
+                  {reports["holdem-cfr"].information_sets} information sets ·{" "}
+                  {reports["holdem-cfr"].abstraction.stack}-chip starting
+                  stacks. Covers preflop through river in a finite abstraction.
+                  Sparse coverage, explicit unseen-state fallback, no
+                  equilibrium certificate. Select the checkpoint in Advanced
+                  mode only for a matching table.
+                </p>
+              </>
+            )}
+            {reports["recursive-belief"] && (
+              <>
+                <h4>Recursive belief learning · Kuhn</h4>
+                <p>
+                  {reports["recursive-belief"].training_examples} self-play
+                  training examples; private conditional value learning and
+                  recursive strategy search. Experimental; classical CFR remains
+                  the baseline. This is not full Hold’em ReBeL.
+                </p>
+              </>
+            )}
+            {reports["adaptive-kuhn"] && (
+              <>
+                <h4>Measured adaptive response · Kuhn</h4>
+                <p>
+                  Separate heldout opponents; exact worst-case floor{" "}
+                  {reports["adaptive-kuhn"].worst_case_value.toFixed(5)} ante
+                  chips per hand, with at most{" "}
+                  {reports["adaptive-kuhn"].max_worst_case_loss} ante-chip
+                  deterioration versus the baseline. This guarantee applies only
+                  to the tested Kuhn game.
                 </p>
               </>
             )}

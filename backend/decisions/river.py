@@ -99,6 +99,11 @@ def river_decision(view: dict, request: AnalysisRequest, base: dict) -> dict:
         action=chosen["action"],
         amount=chosen["amount"],
         solver=solver.report(),
+        guarantee={
+            "kind": "finite-river-abstraction",
+            "full_game_gto": False,
+            "exploitability": solver.report()["exploitability"],
+        },
         elapsed_ms=(perf_counter() - started) * 1000 + base["elapsed_ms"],
         explanation=[
             "River CFR+ solves the selected finite betting abstraction using both public ranges.",
