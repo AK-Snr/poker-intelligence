@@ -21,3 +21,13 @@ All three self-play values also reconcile within 1e-12; maximum observed absolut
 The saved small-game policies and reported equilibrium metrics are internally consistent under the stated Kuhn game abstraction. This does not establish the correctness of the training implementation, Leduc or unrestricted Hold'em equilibrium, realised profitability, performance against real opponents or a live-platform capability. The failed promotion tests and explicit limitations remain unchanged. See [benchmarks](BENCHMARKS.md), [mathematical scope](MATH_COVERAGE.md) and [limitations](LIMITATIONS.md).
 
 No archived strategies, numerical outputs or implementation source were changed.
+
+## Fresh source execution — 26 November 2026
+
+The actual repository file `backend/solvers/kuhn.py` was recovered from the authenticated connector and copied into an isolated Linux x86_64 execution directory. Its Git blob SHA-1 was verified byte-for-byte as `049ff682514b27d52ec340178a246ca38d77d2e0` before execution. Python 3.13.5; standard-library-only solver; no network, external services or production data used.
+
+- All three 10,000-iteration training runs (CFR, CFR+, DCFR) were rerun from fresh initial conditions. All archived self-play values and exploitability metrics matched within 1e-12; CFR and CFR+ matched exactly, and the maximum DCFR differences were 5.56e-17 for self-play and 1.39e-17 for exploitability.
+- Three analytic equilibrium parameter choices, four terminal accounting cases, uniform-policy expected value and exploitability, strategy probability validity, CFR+ nonnegative regrets, and three checkpoint-resume equivalence/invalid-schema rejection checks passed.
+- The isolated Python command exited 0. These were scoped assertions against the exact solver source, not an execution of the complete pytest suite or a full repository checkout.
+
+The earlier statement that the independent arithmetic evaluation was not retraining describes that check alone. This additional source-execution checkpoint independently retrained the Kuhn variants. No broader Hold'em, neural, frontend, native distribution, or full regression-suite acceptance is implied.
