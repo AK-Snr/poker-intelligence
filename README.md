@@ -1,4 +1,21 @@
-# Poker Intelligence
+# Poker Intelligence | Computational game theory & decision science
+
+An offline research laboratory for imperfect-information games, uncertainty-aware decision modelling and reproducible simulation. The research examines how equilibrium algorithms, statistical inference and constrained abstractions behave under explicitly stated assumptions.
+
+## Research at a glance
+
+| Area | Scope |
+|---|---|
+| Equilibrium research | Counterfactual regret minimisation (CFR), CFR+ and bounded small-game experiments |
+| Decision modelling | Weighted-range equity, sampling uncertainty and rule-constrained simulation |
+| Empirical evaluation | Seeded benchmarks, independent reference comparisons where documented, and failed challenger tests retained |
+| Software | Local Python/FastAPI decision service, React research interface and SQLite persistence |
+
+**Evidence boundaries:** exact or measured small-game results do not imply unrestricted Hold’em equilibrium, real-world profitability or live-platform capability. External platform play is disabled. The default Hold’em recommendations remain disclosed heuristics.
+
+**Review first:** [measured benchmarks](docs/BENCHMARKS.md), [mathematical coverage](docs/MATH_COVERAGE.md), [validation](docs/VALIDATION.md), [limitations](docs/LIMITATIONS.md), [architecture](docs/ARCHITECTURE.md) and [acceptance matrix](docs/ACCEPTANCE.md). These records describe historical validation. A separate [independent archived Kuhn evaluation](docs/PORTFOLIO_RECONCILIATION.md) reproduces the saved policies’ reported exploitability and self-play values; training and full application tests were not rerun.
+
+## Application scope
 
 A local poker study desk and simulation laboratory for Apple Silicon. The React Copilot and autonomous **local simulator** share one decision service. It supports observed two- to six-player no-limit Hold’em hands, weighted-range equity, persistent hand histories, replay, variations and descriptive opponent profiles.
 
@@ -6,7 +23,7 @@ The desk now includes continuous table management, multi-table tournaments, rive
 
 ## Launch
 
-On Apple Silicon macOS 14+, open `build/macos/Poker Intelligence.app` or install from `build/macos/Poker-Intelligence-arm64.dmg`. The standalone bundle includes its runtime. Native data lives in `~/Library/Application Support/Poker Intelligence`. The local build is ad-hoc signed; public distribution requires owner-supplied Developer ID signing and notarisation. Rebuild with `./scripts/build_macos.sh`.
+On Apple Silicon macOS 14+, the standalone application can be built locally using `./scripts/build_macos.sh`. The generated `build/macos/Poker Intelligence.app` and `build/macos/Poker-Intelligence-arm64.dmg` are not tracked in Git and are not supplied by a fresh clone. If you already have a locally built bundle, it includes its runtime. Native data lives in `~/Library/Application Support/Poker Intelligence`. Local builds are ad-hoc signed; public distribution requires owner-supplied Developer ID signing and notarisation.
 
 For source development:
 
