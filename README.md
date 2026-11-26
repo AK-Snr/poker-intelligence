@@ -13,7 +13,7 @@ An offline research laboratory for imperfect-information games, uncertainty-awar
 
 **Evidence boundaries:** exact or measured small-game results do not imply unrestricted Hold’em equilibrium, real-world profitability or live-platform capability. External platform play is disabled. The default Hold’em recommendations remain disclosed heuristics.
 
-**Review first:** [measured benchmarks](docs/BENCHMARKS.md), [mathematical coverage](docs/MATH_COVERAGE.md), [validation](docs/VALIDATION.md), [limitations](docs/LIMITATIONS.md), [architecture](docs/ARCHITECTURE.md) and [acceptance matrix](docs/ACCEPTANCE.md). These records describe historical validation; fresh independent tests were not performed for this documentation change.
+**Review first:** [measured benchmarks](docs/BENCHMARKS.md), [mathematical coverage](docs/MATH_COVERAGE.md), [validation](docs/VALIDATION.md), [limitations](docs/LIMITATIONS.md), [architecture](docs/ARCHITECTURE.md) and [acceptance matrix](docs/ACCEPTANCE.md). These records describe historical validation. A separate [independent archived Kuhn evaluation](docs/PORTFOLIO_RECONCILIATION.md) reproduces the saved policies’ reported exploitability and self-play values; training and full application tests were not rerun.
 
 ## Application scope
 
